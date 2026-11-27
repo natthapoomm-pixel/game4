@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชีวิตนี้ฉันเลือกเอง - Life Path Live (Kahoot Mode)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QRCode.js for Real-time QR Code Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- PeerJS for Cross-Device Real-time Multiplayer Connection -->
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #e0e7ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes spinSlow {
+            0% { transform: rotate3d(0, 0, 1, 0deg); }
+            100% { transform: rotate3d(0, 0, 1, 360deg); }
+        }
+        @keyframes curtainLeft {
+            0% { transform: translate3d(0%, 0, 0); }
+            100% { transform: translate3d(-102%, 0, 0); }
+        }
+        @keyframes curtainRight {
+            0% { transform: translate3d(0%, 0, 0); }
+            100% { transform: translate3d(102%, 0, 0); }
+        }
+        @keyframes arrowUpBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        @keyframes arrowDownBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(5px); }
+        }
+        @keyframes stampSlam {
+            0% { opacity: 0; transform: scale(3) rotate(-18deg); }
+            70% { opacity: 1; transform: scale(0.9) rotate(-8deg); }
+            100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+        }
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pop-in { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .animate-spin-slow { animation: spinSlow 18s linear infinite; will-change: transform; }
+        .curtain-open-left { animation: curtainLeft 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform; }
+        .curtain-open-right { animation: curtainRight 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform; }
+        .podium-step-card {
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out;
+            will-change: transform, opacity;
+        }
+        .animate-arrow-up { animation: arrowUpBounce 0.8s ease-in-out infinite; display: inline-block; }
+        .animate-arrow-down { animation: arrowDownBounce 0.8s ease-in-out infinite; display: inline-block; }
+        .animate-stamp { animation: stampSlam 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #0369a1, 0 10px 20px rgba(3, 105, 161, 0.25);
+        }
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #0369a1, 0 4px 10px rgba(3, 105, 161, 0.2);
+        }
+
+        .btn-3d-emerald {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 #047857, 0 10px 20px rgba(4, 120, 87, 0.25);
+        }
+        .btn-3d-emerald:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #047857, 0 4px 10px rgba(4, 120, 87, 0.2);
+        }
+
+        .choice-card {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .choice-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(14, 165, 233, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #7dd3fc; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between selection:bg-sky-200">
+
+    <!-- ==================== TOP HEADER BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-sky-200 shadow-sm px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center text-white text-xl shadow-md">
+                    💼
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg text-slate-800 leading-tight">
+                        ชีวิตนี้<span class="text-sky-600">ฉันเลือกเอง</span> LIVE!
+                    </h1>
+                    <p id="role-badge" class="text-xs font-semibold text-sky-600">
+                        กำลังเชื่อมต่อระบบ...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Status Indicators -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Room PIN Pill -->
+                <div id="header-pin-pill" class="hidden bg-sky-100 border border-sky-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-sky-700">PIN:</span>
+                    <span id="header-pin-text" class="font-black text-sm sm:text-base text-blue-800 tracking-wider">------</span>
+                </div>
+
+                <!-- Player Money Pill (Visible on Player Device) -->
+                <div id="header-player-money-pill" class="hidden bg-emerald-50 border border-emerald-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                    <span class="text-sm">💰</span>
+                    <span id="header-player-money" class="font-extrabold text-sm sm:text-base text-emerald-700">0 ฿</span>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button id="btn-sound" onclick="toggleSound()" type="button" title="เปิด/ปิดเสียงเอฟเฟกต์" class="p-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 transition cursor-pointer">
+                    🔊
+                </button>
+
+                <!-- Switch Role Button -->
+                <button id="btn-home" onclick="switchRoleManual()" type="button" class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 px-3 py-2 rounded-xl transition cursor-pointer">
+                    📱 สลับโหมด Host / ผู้เล่น
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+
+        <!-- 0. ROLE SELECTION SCREEN (FALLBACK SWITCHER) -->
+        <section id="role-screen" class="hidden max-w-4xl w-full animate-pop-in">
+            <div class="text-center mb-8">
+                <span class="inline-block bg-sky-100 text-sky-700 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-3 shadow-sm">
+                    ✨ Open House สาขาการบัญชี • เกมจำลองการวางแผนชีวิต & การเงิน
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-800 mb-3 tracking-tight">
+                    ชีวิตนี้<span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-blue-700">ฉันเลือกเอง</span> LIVE!
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+                    เลือกบทบาทการเชื่อมต่อของคุณ (จอใหญ่เป็น Host / มือถือผู้เล่นเป็น Player)
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <!-- HOST CARD -->
+                <div onclick="initHostLobby()" class="choice-card bg-white/95 backdrop-blur rounded-3xl p-7 shadow-xl border-2 border-sky-200 cursor-pointer text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-20 h-20 mx-auto bg-sky-100 rounded-2xl flex items-center justify-center text-4xl mb-4 animate-float">
+                            🖥️
+                        </div>
+                        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                            สำหรับจอโปรเจกเตอร์ / iPad คุมเกม
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-slate-800 mb-2">ฝั่งคนคุมเกม (HOST)</h2>
+                        <p class="text-slate-500 text-sm mb-6">
+                            สร้างรหัสห้องและ QR Code ขึ้นจอใหญ่ รอคนสแกนเข้าห้อง กดเริ่มทีละด่าน จับเวลา 30 วิ และโชว์ตารางอันดับ!
+                        </p>
+                    </div>
+                    <button type="button" class="w-full btn-3d bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold py-3.5 rounded-2xl text-base cursor-pointer">
+                        🚀 เปิดห้องสร้าง QR Code
+                    </button>
+                </div>
+
+                <!-- PLAYER CARD -->
+                <div onclick="initPlayerJoinScreen(false)" class="choice-card bg-white/95 backdrop-blur rounded-3xl p-7 shadow-xl border-2 border-emerald-200 cursor-pointer text-center flex flex-col justify-between">
+                    <div>
+                        <div class="w-20 h-20 mx-auto bg-emerald-100 rounded-2xl flex items-center justify-center text-4xl mb-4 animate-float">
+                            📱
+                        </div>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                            สำหรับมือถือผู้เล่น / น้องๆ หน้าบูธ
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-slate-800 mb-2">ฝั่งผู้เล่น (PLAYER)</h2>
+                        <p class="text-slate-500 text-sm mb-6">
+                            กรอกรหัสห้อง 6 หลัก ตั้งชื่อเล่นสุดเท่ แล้วรอคนคุมเกมกดเริ่มพร้อมกันทุกด่าน!
+                        </p>
+                    </div>
+                    <button type="button" class="w-full btn-3d-emerald bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold py-3.5 rounded-2xl text-base cursor-pointer">
+                        🎮 ใส่รหัส & ตั้งชื่อเข้าห้อง
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 1. HOST LOBBY (QR CODE & WAITING ROOM) ==================== -->
+        <section id="host-lobby-screen" class="hidden max-w-6xl w-full animate-pop-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Left: QR Code & Join Instructions -->
+                <div class="lg:col-span-5 bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sky-200 flex flex-col items-center text-center justify-between">
+                    <div class="w-full">
+                        <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                            📲 สแกน QR Code เพื่อเข้าร่วมเล่น
+                        </span>
+                        <h2 class="text-2xl font-extrabold text-slate-800 mb-1">รหัสเข้าห้อง (ROOM PIN)</h2>
+                        <div class="bg-gradient-to-r from-sky-600 to-blue-700 text-white rounded-2xl py-3 px-6 my-3 shadow-inner">
+                            <span id="lobby-pin-display" class="text-4xl sm:text-5xl font-black tracking-widest">------</span>
+                        </div>
+                    </div>
+
+                    <!-- QR Code Box -->
+                    <div class="bg-white p-4 rounded-2xl border-4 border-sky-100 shadow-md my-2 flex items-center justify-center">
+                        <div id="qrcode-container"></div>
+                    </div>
+
+                    <!-- Editable Live URL for QR Code -->
+                    <div class="w-full mt-3 text-left bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                        <label class="block text-[11px] font-bold text-slate-500 mb-1">
+                            🔗 ลิงก์เว็บเกมจริง (แก้ให้ตรงกับลิงก์เว็บของคุณ):
+                        </label>
+                        <input id="host-base-url-input" type="text" value="https://sites.google.com/ku.th/life-path-simulator" oninput="regenerateQRCode()"
+                            class="w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:border-sky-500">
+                        <p id="peer-status-text" class="text-[11px] font-semibold text-emerald-600 mt-1.5 flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-ping"></span>
+                            กำลังเปิดเซิร์ฟเวอร์ห้องรอผู้เล่น...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Connected Players Grid & Host Start Controls -->
+                <div class="lg:col-span-7 bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-sky-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800">
+                                    ผู้เล่นในห้อง (<span id="lobby-player-count" class="text-sky-600">0</span> คน)
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500">
+                                    รอผู้เล่นสแกนเข้าห้องและตั้งชื่อให้ครบ แล้วกดเริ่มเกมพร้อมกัน!
+                                </p>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="addSimulatedBots()" type="button" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 px-3 py-2 rounded-xl transition cursor-pointer">
+                                    🤖 +เพิ่มบอท 4 คน
+                                </button>
+                                <button onclick="openPlayerSimulatorTab()" type="button" class="text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 px-3 py-2 rounded-xl transition cursor-pointer">
+                                    📱 ทดลองจอมือถือ
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Players List -->
+                        <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-5 max-h-72 overflow-y-auto pr-1">
+                            <div class="col-span-full text-center py-12 text-slate-400">
+                                <div class="text-4xl mb-2 animate-bounce">📱</div>
+                                <p class="font-semibold">ยังไม่มีผู้เล่นเข้ามาในห้อง...</p>
+                                <p class="text-xs mt-1">ให้น้องๆ สแกน QR Code ด้านซ้าย หรือกดปุ่ม "+เพิ่มบอท 4 คน" เพื่อทดสอบ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Host Start Game Button -->
+                    <div class="pt-4 border-t border-slate-100">
+                        <button onclick="hostStartGame()" type="button" class="w-full btn-3d bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 text-white font-extrabold py-4 rounded-2xl text-lg sm:text-xl cursor-pointer flex items-center justify-center gap-2">
+                            <span>🚀 เริ่มเกมพร้อมกันทุกคน!</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 1.5 ACCOUNTANT INTRO SPLASH (SHARED HOST & PLAYER) ==================== -->
+        <section id="intro-accountant-screen" class="hidden max-w-2xl w-full animate-pop-in">
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-sky-400 text-center relative overflow-hidden">
+                <div class="w-24 h-24 mx-auto bg-gradient-to-br from-sky-400 to-blue-700 rounded-3xl flex items-center justify-center text-5xl text-white shadow-xl mb-5 animate-bounce">
+                    📊
+                </div>
+                <span class="inline-block bg-sky-100 text-sky-800 text-xs sm:text-sm font-extrabold px-4 py-1.5 rounded-full mb-3">
+                    ✨ ยินดีต้อนรับสู่โลกแห่งตัวเลขและการเงิน
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-slate-800 mb-3 leading-tight">
+                    ทุกคนคือ <span class="text-sky-600">"นักบัญชี"</span> มืออาชีพ!
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mb-6 max-w-lg mx-auto">
+                    เริ่มต้นเส้นทางชีวิตการทำงานอย่างเท่าเทียม ทุกคนได้รับเงินทุนตั้งต้นเข้าบัญชีธนาคารคนละเท่าๆ กัน!
+                </p>
+
+                <div class="bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border-2 border-emerald-300 rounded-3xl p-6 mb-6 shadow-inner">
+                    <p class="text-xs sm:text-sm font-bold text-emerald-700 uppercase tracking-wider mb-1">
+                        💰 เงินทุนเริ่มต้นในบัญชีของคุณ
+                    </p>
+                    <p class="text-4xl sm:text-5xl font-black text-emerald-600 tracking-tight">
+                        5,000,000 ฿
+                    </p>
+                </div>
+
+                <!-- Host Only Button to proceed to Stage 1 -->
+                <div id="host-intro-controls" class="hidden">
+                    <button onclick="hostProceedToStageOne()" type="button" class="w-full btn-3d bg-gradient-to-r from-sky-500 to-blue-700 text-white font-extrabold py-4 rounded-2xl text-lg sm:text-xl cursor-pointer">
+                        ➡️ เข้าสู่ด่านที่ 1: เลือกรถคู่ใจเลย!
+                    </button>
+                </div>
+                <p id="player-intro-wait-text" class="hidden text-xs sm:text-sm font-bold text-sky-600 animate-pulse">
+                    👀 เตรียมตัวให้พร้อม! รอคนคุมเกมกดเข้าสู่ด่านที่ 1 บนหน้าจอใหญ่...
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 2. PLAYER JOIN SCREEN (MOBILE SCAN VIEW) ==================== -->
+        <section id="player-join-screen" class="hidden max-w-md w-full animate-pop-in">
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-sky-200 text-center">
+                <div class="w-16 h-16 mx-auto bg-gradient-to-br from-sky-400 to-blue-600 rounded-2xl flex items-center justify-center text-3xl text-white shadow-md mb-4 animate-float">
+                    🎮
+                </div>
+                <span class="inline-block bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                    Open House สาขาบัญชี • เข้าร่วมแข่งขัน
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-1">ตั้งชื่อเข้าห้องเล่นเกม</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mb-5">
+                    กรอกรหัสห้องจากหน้าจอใหญ่และตั้งชื่อเล่นของคุณ
+                </p>
+
+                <!-- Auto-detected PIN Badge (if scanned with ?pin=) -->
+                <div id="player-qr-badge" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-3 mb-4">
+                    <p class="text-xs text-emerald-700 font-bold">✅ เชื่อมต่ออัตโนมัติเข้าสู่ห้อง PIN:</p>
+                    <p id="player-scanned-pin" class="text-2xl font-black text-emerald-800 tracking-widest">------</p>
+                </div>
+
+                <!-- PIN Input Group -->
+                <div id="player-pin-group" class="mb-4 text-left">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">🔢 รหัสห้อง 6 หลัก (ดูบนจอใหญ่):</label>
+                    <input id="player-pin-input" type="tel" inputmode="numeric" maxlength="6" placeholder="กรอกเลข 6 หลักบนจอใหญ่"
+                        class="w-full text-center text-2xl font-black tracking-widest uppercase bg-sky-50 border-2 border-sky-200 rounded-2xl py-3 px-4 text-blue-900 focus:outline-none focus:border-sky-500">
+                </div>
+
+                <!-- Nickname Input -->
+                <div class="mb-4 text-left">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">✏️ ตั้งชื่อเล่นของคุณ:</label>
+                    <input id="player-name-input" type="text" maxlength="16" placeholder="พิมพ์ชื่อเล่นสุดเท่..."
+                        class="w-full text-center text-lg font-bold bg-slate-50 border-2 border-slate-200 rounded-2xl py-3 px-4 text-slate-800 focus:outline-none focus:border-sky-500">
+                </div>
+
+                <!-- Avatar Selector -->
+                <div class="mb-6 text-left">
+                    <label class="block text-xs font-bold text-slate-600 mb-1.5">😎 เลือกตัวละครประจำตัว:</label>
+                    <div id="avatar-picker-grid" class="grid grid-cols-6 gap-2">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Join Button (NO START GAME BUTTON FOR PLAYER) -->
+                <button id="btn-player-join" onclick="submitPlayerJoin()" type="button" class="w-full btn-3d bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold py-4 rounded-2xl text-lg cursor-pointer">
+                    🚪 เข้าร่วมห้องรอเริ่มเกม
+                </button>
+                <p id="player-join-error" class="hidden text-xs font-bold text-rose-600 mt-3"></p>
+            </div>
+        </section>
+
+        <!-- ==================== 3. PLAYER WAITING LOBBY ==================== -->
+        <section id="player-waiting-screen" class="hidden max-w-md w-full animate-pop-in">
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-8 shadow-2xl border-2 border-emerald-200 text-center">
+                <div id="waiting-player-avatar" class="text-6xl mb-3 animate-bounce">🦊</div>
+                <span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full mb-2">
+                    ✅ เข้าห้องสำเร็จแล้ว!
+                </span>
+                <h2 id="waiting-player-name" class="text-2xl font-extrabold text-slate-800 mb-2">ชื่อผู้เล่น</h2>
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 my-5">
+                    <div class="flex items-center justify-center gap-2 text-sky-700 font-bold mb-1">
+                        <span class="w-3 h-3 rounded-full bg-sky-500 animate-ping"></span>
+                        <span>กำลังรอคนคุมเกมกดเริ่ม...</span>
+                    </div>
+                    <p class="text-xs text-slate-500">
+                        มองที่หน้าจอใหญ่ไว้เลย! ทันทีที่ Host กดเริ่มเกม หน้าจอมือถือของคุณจะเข้าสู่ด่านที่ 1 อัตโนมัติ (จับเวลาด่านละ 30 วินาที)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. LIVE STAGE PLAY SCREEN (SHARED HOST & PLAYER) ==================== -->
+        <section id="live-stage-screen" class="hidden max-w-5xl w-full animate-pop-in">
+            <!-- Top Stage Progress & 30s Timer -->
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-4 sm:p-5 shadow-lg border-2 border-sky-200 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <span id="stage-badge" class="inline-block bg-sky-100 text-sky-700 text-xs font-extrabold px-3 py-1 rounded-full">
+                            ด่านที่ 1 / 10
+                        </span>
+                        <h2 id="stage-title" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">
+                            ชื่อด่าน
+                        </h2>
+                    </div>
+
+                    <!-- 30-Second Countdown Clock -->
+                    <div class="flex items-center gap-3">
+                        <div id="host-answer-counter" class="hidden bg-indigo-50 border border-indigo-200 px-4 py-2 rounded-2xl text-center">
+                            <p class="text-[11px] font-bold text-indigo-600">ตอบแล้ว</p>
+                            <p id="host-answer-count-text" class="text-lg font-black text-indigo-800">0 / 0</p>
+                        </div>
+
+                        <div id="timer-box" class="bg-amber-50 border-2 border-amber-300 px-4 py-2 rounded-2xl text-center min-w-[95px]">
+                            <p class="text-[11px] font-bold text-amber-700">⏱️ เวลาที่เหลือ</p>
+                            <p id="stage-timer-text" class="text-2xl font-black text-amber-600">30 วิ</p>
+                        </div>
+                    </div>
+                </div>
+                <p id="stage-desc" class="text-slate-600 text-sm sm:text-base mt-2">
+                    คำอธิบายสถานการณ์ของด่านนี้
+                </p>
+            </div>
+
+            <!-- Choices Grid -->
+            <div id="stage-choices-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Rendered dynamically by JS -->
+            </div>
+
+            <!-- BIG SCREEN LOTTERY ROLL ANIMATION (SHOWN ON HOST DURING STAGE 9) -->
+            <div id="host-lottery-roll-box" class="hidden mt-5 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 rounded-3xl p-6 text-center text-slate-950 shadow-2xl border-4 border-white">
+                <span class="inline-block bg-slate-900 text-amber-300 text-xs font-black px-4 py-1 rounded-full mb-2">
+                    🎰 ถ่ายทอดสดการออกรางวัลสลากงวดพิเศษ (รางวัลเดียว 1,500,000 ฿)
+                </span>
+                <h3 id="host-lottery-roll-title" class="text-xl sm:text-2xl font-black mb-3">กำลังหมุนวงล้อสุ่มหมายเลขผู้โชคดีเพียง 1 เดียว (5 วินาที)...</h3>
+                <div class="flex justify-center my-3">
+                    <div id="lotto-reel-0" class="w-28 h-32 sm:w-36 sm:h-40 bg-white rounded-3xl border-4 border-slate-900 flex items-center justify-center text-5xl sm:text-7xl font-black text-rose-600 shadow-2xl">??</div>
+                </div>
+                <div id="host-lottery-winners-list" class="hidden my-3 max-w-xl mx-auto bg-white/95 rounded-2xl p-4 border-2 border-slate-900 text-slate-900 shadow-lg">
+                    <!-- Rendered dynamically after 5s wheel stop -->
+                </div>
+                <p id="host-lottery-roll-hint" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-2">
+                    ⏳ รอวงล้อหมุนครบ 5 วินาทีเพื่อหยุดโชว์หมายเลขที่ถูกรางวัล...
+                </p>
+                <div id="host-lottery-after-reveal-actions" class="hidden mt-4">
+                    <button onclick="renderHostLeaderboard()" type="button" class="btn-3d bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-base sm:text-lg px-7 py-3.5 rounded-2xl shadow-xl cursor-pointer">
+                        📊 ไปดูสรุปจำนวนเงิน & อันดับผู้เล่น!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Player Locked-In Answer Banner -->
+            <div id="player-locked-banner" class="hidden mt-5 bg-white/95 border-2 border-emerald-300 rounded-3xl p-6 text-center shadow-xl animate-pop-in">
+                <div class="text-4xl mb-2">🔒</div>
+                <h3 class="text-xl font-extrabold text-emerald-700">ส่งคำตอบเรียบร้อยแล้ว!</h3>
+                <p id="player-locked-choice-text" class="text-sm text-slate-600 mt-1">รอเพื่อนๆ และหมดเวลา 30 วินาที เพื่อดูเฉลยพร้อมกัน...</p>
+            </div>
+
+            <!-- Host Force End Stage Button -->
+            <div id="host-stage-controls" class="hidden mt-5 text-center">
+                <button id="btn-host-finish-stage" onclick="hostFinishCurrentStage()" type="button" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-bold px-6 py-3 rounded-2xl shadow-md transition cursor-pointer">
+                    ⏭️ ปิดรับคำตอบ & ดูผลลัพธ์ + อันดับทันที
+                </button>
+            </div>
+        </section>
+
+        <!-- ==================== 5. PLAYER PERSONAL REVEAL SCREEN ==================== -->
+        <section id="player-reveal-screen" class="hidden max-w-lg w-full animate-pop-in">
+            <div id="player-reveal-card" class="bg-white rounded-3xl p-7 shadow-2xl border-4 text-center">
+                <div id="player-reveal-emoji" class="text-6xl mb-3">🎉</div>
+                <span id="player-reveal-tag" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                    สรุปผลด่านนี้
+                </span>
+                <h2 id="player-reveal-title" class="text-2xl font-extrabold text-slate-800 mb-2">
+                    หัวข้อผลลัพธ์
+                </h2>
+                <p id="player-reveal-story" class="text-sm sm:text-base text-slate-600 mb-4 leading-relaxed">
+                    รายละเอียดเหตุการณ์หักมุม
+                </p>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-4 text-left space-y-2">
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="font-bold text-slate-600">ราคา / ผลลัพธ์พื้นฐาน:</span>
+                        <span id="player-reveal-base" class="font-extrabold text-slate-800">0 ฿</span>
+                    </div>
+                    <div id="player-reveal-extra-row" class="flex justify-between items-center text-sm bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl">
+                        <span class="font-extrabold text-rose-700">🚨 ค่าใช้จ่ายเพิ่มเติม / หักมุม:</span>
+                        <span id="player-reveal-extra" class="font-black text-rose-600 text-base">0 ฿</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-200 flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-500">สรุปยอดสุทธิรอบนี้:</span>
+                        <span id="player-reveal-delta" class="text-2xl font-black">+0 ฿</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-1">
+                        <span class="text-xs font-bold text-slate-500">ยอดเงินคงเหลือปัจจุบัน:</span>
+                        <span id="player-reveal-total" class="text-blue-700 font-black text-base">0 ฿</span>
+                    </div>
+                </div>
+                <p class="text-xs font-semibold text-sky-600 animate-pulse">
+                    👀 ดูตารางอันดับคนรวยที่สุด-จนที่สุดบนหน้าจอใหญ่ และรอ Host กดไปด่านถัดไป...
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 5.5 PLAYER BANKRUPTCY SCREEN (GAME OVER WHEN MONEY < 0) ==================== -->
+        <section id="player-bankrupt-screen" class="hidden max-w-lg w-full animate-pop-in">
+            <div class="bg-gradient-to-b from-rose-950 via-red-900 to-slate-950 text-white rounded-3xl p-7 sm:p-8 shadow-2xl border-4 border-rose-500 text-center relative overflow-hidden">
+                <div class="text-6xl sm:text-7xl mb-2 animate-bounce">💸😭💀</div>
+                <div class="inline-block bg-rose-600 text-white font-black text-xl sm:text-2xl px-6 py-2 rounded-2xl border-4 border-white shadow-xl my-2 animate-stamp">
+                    🚨 ล้มละลาย (BANKRUPT!) 🚨
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-amber-300 mt-3 mb-2">
+                    จบเกม! บัญชีของคุณตัวแดงติดลบแล้ว!
+                </h2>
+                <p id="bankrupt-joke-text" class="text-sm sm:text-base text-rose-100 bg-black/30 rounded-2xl p-4 border border-rose-400/40 mb-4 leading-relaxed">
+                    "เดบิตไม่สมดุล เครดิตก็ช่วยไม่ได้! เจ้าหนี้มายึดโต๊ะทำงานไปแล้ว พักจิบน้ำใบบัวบกแล้วนั่งเชียร์เพื่อนเล่นต่อนะ!"
+                </p>
+                <div class="bg-white/10 rounded-2xl p-4 border border-white/20 mb-4">
+                    <p class="text-xs text-rose-200 font-bold">ยอดเงินติดลบในบัญชีล่าสุด:</p>
+                    <p id="bankrupt-money-display" class="text-3xl font-black text-rose-400 mt-1">-0 ฿</p>
+                    <p id="bankrupt-cause-text" class="text-xs text-slate-300 mt-1">สาเหตุ: -</p>
+                </div>
+                <div class="bg-amber-400/20 border border-amber-300/40 rounded-2xl p-3 text-xs font-bold text-amber-200">
+                    🛑 คุณถูกหยุดการเล่นในด่านที่เหลือ (สามารถดูเพื่อนๆ แข่งกันต่อบนหน้าจอใหญ่ได้เลย!)
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. HOST LEADERBOARD & REVEAL SCREEN ==================== -->
+        <section id="host-leaderboard-screen" class="hidden max-w-6xl w-full animate-pop-in">
+            <div class="bg-white/95 backdrop-blur rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-sky-200">
+                <!-- Stage Recap Header -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                    <div>
+                        <span id="lb-stage-badge" class="inline-block bg-sky-100 text-sky-700 text-xs font-extrabold px-3 py-1 rounded-full mb-1">
+                            สรุปอันดับหลังจบด่านที่ 1 / 10
+                        </span>
+                        <h2 id="lb-main-title" class="text-2xl sm:text-3xl font-extrabold text-slate-800">
+                            📊 อันดับความมั่งคั่งล่าสุด (Real-time Leaderboard)
+                        </h2>
+                    </div>
+                    <button id="btn-host-next-stage" onclick="hostNextStage()" type="button" class="btn-3d bg-gradient-to-r from-sky-500 to-blue-600 text-white font-extrabold px-6 py-3.5 rounded-2xl text-base sm:text-lg cursor-pointer">
+                        ➡️ ไปด่านถัดไปเลย!
+                    </button>
+                </div>
+
+                <!-- FINAL PODIUM REVEAL (3 -> 2 -> 1) SHOWN ON STAGE 10 -->
+                <div id="final-podium-container" class="hidden my-6 bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-10 text-white shadow-2xl border-4 border-amber-400 relative overflow-hidden">
+                    <!-- Velvet Stage Curtains -->
+                    <div id="stage-curtain-left" class="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-rose-900 via-red-800 to-rose-950 z-30 border-r-4 border-amber-400 flex items-center justify-end pr-4 shadow-2xl">
+                        <span class="text-amber-300 font-black text-2xl sm:text-4xl opacity-80">✨ HALL OF</span>
+                    </div>
+                    <div id="stage-curtain-right" class="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-rose-900 via-red-800 to-rose-950 z-30 border-l-4 border-amber-400 flex items-center justify-start pl-4 shadow-2xl">
+                        <span class="text-amber-300 font-black text-2xl sm:text-4xl opacity-80">FAME ✨</span>
+                    </div>
+
+                    <!-- Confetti Canvas inside Podium -->
+                    <canvas id="podium-confetti-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+
+                    <div class="relative z-10 text-center mb-6">
+                        <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold px-4 py-1.5 rounded-full mb-2">
+                            🏆 GRAND CHAMPIONSHIP PODIUM • สุดยอดนักวางแผนการเงิน
+                        </span>
+                        <h3 class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200 drop-shadow">
+                            เวทีประกาศรางวัลผู้เหลือเงินเยอะที่สุด!
+                        </h3>
+                        <p id="podium-status-text" class="text-sm sm:text-base font-bold text-sky-200 mt-1 animate-pulse">
+                            🥁 กำลังเปิดม่านเวทีและรัวกลองลุ้นผลจากอันดับที่ 3 ➡️ 2 ➡️ 1...
+                        </p>
+                    </div>
+
+                    <!-- 3-Step Podium Columns (Order: 2nd Left, 1st Center Tallest, 3rd Right) -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4 items-end max-w-4xl mx-auto pt-4">
+                        <!-- RANK 2 (SILVER) -->
+                        <div id="podium-rank-2" class="podium-step-card opacity-0 translate-y-10 order-2 md:order-1 bg-gradient-to-b from-slate-600/95 to-slate-800/95 border-2 border-slate-300 rounded-3xl p-5 text-center shadow-2xl md:pb-8">
+                            <div class="text-4xl mb-1">🥈</div>
+                            <span class="inline-block bg-slate-200 text-slate-900 text-xs font-black px-3 py-0.5 rounded-full mb-2">รองชนะเลิศอันดับ 1 (ที่ 2)</span>
+                            <div id="podium-2-avatar" class="text-5xl my-2">🐼</div>
+                            <h4 id="podium-2-name" class="text-lg sm:text-xl font-extrabold text-white truncate">-</h4>
+                            <p id="podium-2-money" class="text-xl sm:text-2xl font-black text-slate-200 mt-1">0 ฿</p>
+                        </div>
+
+                        <!-- RANK 1 (GOLD CHAMPION) -->
+                        <div id="podium-rank-1" class="podium-step-card opacity-0 translate-y-10 order-1 md:order-2 bg-gradient-to-b from-amber-400/35 via-yellow-600/40 to-amber-950/80 border-4 border-amber-400 rounded-3xl p-6 text-center shadow-2xl md:pb-14 relative overflow-hidden">
+                            <!-- Rotating Sunburst Aura -->
+                            <div id="podium-1-aura" class="hidden pointer-events-none absolute -inset-10 bg-[conic-gradient(from_0deg,transparent_0deg,rgba(251,191,36,0.22)_20deg,transparent_40deg,rgba(251,191,36,0.22)_60deg,transparent_80deg)] animate-spin-slow"></div>
+                            <div class="relative z-10">
+                                <div class="text-6xl mb-1">👑</div>
+                                <span class="inline-block bg-gradient-to-r from-amber-300 to-yellow-500 text-slate-950 text-xs sm:text-sm font-black px-4 py-1 rounded-full mb-2 shadow">🥇 แชมป์อันดับที่ 1</span>
+                                <div id="podium-1-avatar" class="text-7xl my-2">🦊</div>
+                                <h4 id="podium-1-name" class="text-2xl sm:text-3xl font-black text-amber-300 truncate drop-shadow">-</h4>
+                                <p id="podium-1-money" class="text-2xl sm:text-4xl font-black text-emerald-300 mt-1 drop-shadow">0 ฿</p>
+                            </div>
+                        </div>
+
+                        <!-- RANK 3 (BRONZE) -->
+                        <div id="podium-rank-3" class="podium-step-card opacity-0 translate-y-10 order-3 bg-gradient-to-b from-amber-800/80 to-stone-900/95 border-2 border-amber-500 rounded-3xl p-5 text-center shadow-2xl">
+                            <div class="text-4xl mb-1">🥉</div>
+                            <span class="inline-block bg-amber-600 text-white text-xs font-black px-3 py-0.5 rounded-full mb-2">รองชนะเลิศอันดับ 2 (ที่ 3)</span>
+                            <div id="podium-3-avatar" class="text-5xl my-2">🦁</div>
+                            <h4 id="podium-3-name" class="text-lg sm:text-xl font-extrabold text-white truncate">-</h4>
+                            <p id="podium-3-money" class="text-xl sm:text-2xl font-black text-amber-200 mt-1">0 ฿</p>
+                        </div>
+                    </div>
+
+                    <!-- Stage Effect Controls for Host -->
+                    <div class="relative z-10 mt-6 flex flex-wrap justify-center gap-3">
+                        <button onclick="launchPodiumConfetti()" type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg transition cursor-pointer">
+                            🎊 ยิงพลุกระดาษทองฉลอง!
+                        </button>
+                        <button onclick="replayPodiumCeremony()" type="button" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+                            🔄 เปิดม่าน & ลุ้นอันดับใหม่
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Two Columns: Top 5 Richest vs Bottom 3 Poorest -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 my-6">
+                    <!-- TOP 5 RICHEST -->
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-5 border-2 border-emerald-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-emerald-800 flex items-center gap-2">
+                                <span>👑 TOP 5 เศรษฐีเงินเยอะที่สุด</span>
+                            </h3>
+                            <span class="text-xs font-bold bg-emerald-200 text-emerald-900 px-2.5 py-1 rounded-full">สายบริหารเทพ</span>
+                        </div>
+                        <div id="top-players-list" class="space-y-2.5">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <!-- BOTTOM 3 LOWEST / IN DEBT -->
+                    <div class="bg-gradient-to-br from-rose-50 to-orange-50 rounded-3xl p-5 border-2 border-rose-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-rose-800 flex items-center gap-2">
+                                <span>💸 3 อันดับเงินน้อยสุด / ตัวแดงเดือด</span>
+                            </h3>
+                            <span class="text-xs font-bold bg-rose-200 text-rose-900 px-2.5 py-1 rounded-full">ต้องรีบปิดงบด่วน!</span>
+                        </div>
+                        <div id="bottom-players-list" class="space-y-2.5">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Host Stage Twist Highlights -->
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+                    <h4 class="text-sm font-extrabold text-sky-800 mb-2">💡 เฉลยราคา & จุดหักมุมค่าใช้จ่ายเพิ่มเติมของด่านนี้:</h4>
+                    <div id="lb-choices-recap" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="text-center py-3 px-4 text-xs text-slate-500">
+        เปิดบ้านวิชาการ (Open House) สาขาการบัญชี • เกมจำลองการวางแผนชีวิตและการเงิน "ชีวิตนี้ฉันเลือกเอง"
+    </footer>
+
+    <!-- ==================== JAVASCRIPT GAME LOGIC ==================== -->
+    <script>
+        // ==================== 10 STAGES DATA ====================
+        const STARTING_CAPITAL = 5000000;
+
+        const STAGES = [
+            {
+                id: 1,
+                title: "ด่านที่ 1: เลือกรถคู่ใจคันแรก",
+                desc: "เริ่มต้นชีวิตนักบัญชีด้วยเงิน 5 ล้าน! เลือกรถคู่ใจสำหรับเดินทางทำงาน แต่ละรุ่นราคาไม่เท่ากัน และระวัง 'ค่าใช้จ่ายแฝง' หลังซื้อ!",
+                choices: [
+                    {
+                        id: "c1_ev",
+                        icon: "⚡",
+                        title: "รถยนต์ไฟฟ้า EV รุ่นใหม่",
+                        hint: "ประหยัดน้ำมัน ขับนุ่มทันสมัย",
+                        baseAmount: -750000,
+                        extraAmount: -250000,
+                        isGood: false,
+                        story: "จ่ายค่ารถ 750,000 ฿ แต่หักมุม! ต้องเสียค่าติดตั้งแท่นชาร์จ + ค่าประกันแบตเตอรี่ + รออะไหล่ซ่อมตัวถังนานจนต้องเช่ารถใช้เพิ่มอีก!"
+                    },
+                    {
+                        id: "c1_sedan",
+                        icon: "🚗",
+                        title: "รถเก๋งญี่ปุ่นยอดนิยม",
+                        hint: "ศูนย์บริการเยอะ อะไหล่หาง่าย",
+                        baseAmount: -550000,
+                        extraAmount: -40000,
+                        isGood: true,
+                        story: "คุ้มค่าตามหลักบัญชี! จ่ายค่ารถ 550,000 ฿ มีแค่ค่าเช็กระยะและเปลี่ยนถ่ายน้ำมันเครื่องตามปกติ ไม่บานปลาย!"
+                    },
+                    {
+                        id: "c1_euro",
+                        icon: "🏎️",
+                        title: "รถยุโรปมือสองสภาพนางฟ้า",
+                        hint: "ขับแล้วดูภูมิฐาน หรูหรามีระดับ",
+                        baseAmount: -950000,
+                        extraAmount: -450000,
+                        isGood: false,
+                        story: "โดนค่าซ่อมเล่นงาน! ซื้อมา 950,000 ฿ พอหมดประกันปุ๊บ เกียร์พัง + ช่วงล่างทรุด ค่าอะไหล่นำเข้าแพงหูฉี่!"
+                    },
+                    {
+                        id: "c1_pickup",
+                        icon: "🛻",
+                        title: "รถกระบะยกสูงอเนกประสงค์",
+                        hint: "ลุยได้ทุกเส้นทาง ขนของสบาย",
+                        baseAmount: -650000,
+                        extraAmount: -90000,
+                        isGood: true,
+                        story: "ทนทานหายห่วง! จ่ายค่ารถ 650,000 ฿ เสียเพิ่มแค่ค่าภาษีรถยนต์ประจำปีและค่าน้ำมันดีเซลนิดหน่อย"
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "ด่านที่ 2: เลือกที่อยู่อาศัย",
+                desc: "มีรถแล้ว ต้องมีบ้าน! บ้านทั้ง 4 แบบมีราคาเริ่มต้นแตกต่างกัน เลือกให้เหมาะกับงบและระวังค่าส่วนกลางหรือค่าซ่อมแฝง!",
+                choices: [
+                    {
+                        id: "c2_condo",
+                        icon: "🏙️",
+                        title: "คอนโดมิเนียมติดรถไฟฟ้า",
+                        hint: "เดินทางสะดวก วิวเมืองสวย",
+                        baseAmount: -1400000,
+                        extraAmount: -380000,
+                        isGood: false,
+                        story: "หักมุมค่าส่วนกลาง! ราคาห้อง 1.4 ล้าน แต่โดนเรียกเก็บค่ากองทุนนิติบุคคล + ค่าซ่อมลิฟต์และสระว่ายน้ำส่วนกลางก้อนโต!"
+                    },
+                    {
+                        id: "c2_townhome",
+                        icon: "🏡",
+                        title: "ทาวน์โฮมโครงการมาตรฐาน",
+                        hint: "หมู่บ้านจัดสรร ระบบรักษาความปลอดภัยดี",
+                        baseAmount: -1100000,
+                        extraAmount: -80000,
+                        isGood: true,
+                        story: "บริหารงบได้เป๊ะ! จ่ายค่าบ้าน 1.1 ล้าน เสียเพิ่มแค่ค่าตกแต่งผ้าม่านและค่าส่วนกลางรายปีตามมาตรฐาน"
+                    },
+                    {
+                        id: "c2_oldhouse",
+                        icon: "🏚️",
+                        title: "บ้านเดี่ยวรีโนเวททำเลทอง",
+                        hint: "พื้นที่กว้างขวาง ใกล้แหล่งของกิน",
+                        baseAmount: -1650000,
+                        extraAmount: -520000,
+                        isGood: false,
+                        story: "งบบานปลายหนัก! ช่างรับเหมาทิ้งงาน + ปลวกกินโครงสร้างไม้ใต้พื้นบ้าน ต้องรื้อทำระบบไฟและประปาใหม่ทั้งหลัง!"
+                    },
+                    {
+                        id: "c2_twin",
+                        icon: "🏠",
+                        title: "บ้านแฝดสไตล์มินิมอล",
+                        hint: "ฟังก์ชันครบ มีพื้นที่สวนข้างบ้าน",
+                        baseAmount: -1250000,
+                        extraAmount: -60000,
+                        isGood: true,
+                        story: "ลงตัวสุดๆ! โครงสร้างแข็งแรง จ่ายค่าบ้าน 1.25 ล้าน มีค่าต่อเติมหลังคาโรงรถเพียงเล็กน้อย"
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "ด่านที่ 3: วิกฤตแผ่นดินไหวครั้งใหญ่!",
+                desc: "🚨 แผ่นดินไหวขนาด 6.5 เขย่าเมือง! บ้านของทุกคนได้รับแรงสั่นสะเทือนทั้งหมด คุณจะจัดการสถานการณ์นี้อย่างไร?",
+                choices: [
+                    {
+                        id: "c3_inspect",
+                        icon: "👷",
+                        title: "จ้างวิศวกรตรวจโครงสร้าง & เสริมคานทันที",
+                        hint: "ยอมจ่ายค่าตรวจสอบและซ่อมรอยร้าวตั้งแต่เนิ่นๆ",
+                        baseAmount: -180000,
+                        extraAmount: -50000,
+                        isGood: true,
+                        story: "รอบคอบสมเป็นนักบัญชี! เสียค่าวิศวกรและซ่อมผนังร้าวไป 230,000 ฿ ทำให้บ้านกลับมาปลอดภัย 100% ไม่ลุกลาม!"
+                    },
+                    {
+                        id: "c3_ignore",
+                        icon: "🙈",
+                        title: "ปล่อยผ่าน คิดว่าแค่รอยร้าวสีถลอก",
+                        hint: "ไม่ยอมเสียเงินซ่อม เก็บเงินไว้ก่อน",
+                        baseAmount: 0,
+                        extraAmount: -680000,
+                        isGood: false,
+                        story: "เสียน้อยเสียยาก เสียมากเสียง่าย! เจออาฟเตอร์ช็อกซ้ำจนเสาหลักทรุดตัวและท่อประปาใต้บ้านแตก ต้องรื้อซ่อมใหญ่!"
+                    },
+                    {
+                        id: "c3_diy",
+                        icon: "🧰",
+                        title: "ซื้อปูนมาโบกปิดรอยร้าวเองแบบประหยัด",
+                        hint: "ประหยัดค่าช่าง ทำเองได้สบาย",
+                        baseAmount: -45000,
+                        extraAmount: -420000,
+                        isGood: false,
+                        story: "ซ่อมผิดวิธี! โบกปิดแค่ผิวหน้าแต่โครงสร้างภายในร้าวหนัก จนฝ้าเพดานพังถล่มลงมาทับเฟอร์นิเจอร์เสียหายยับ!"
+                    },
+                    {
+                        id: "c3_moveout",
+                        icon: "🏨",
+                        title: "อพยพไปเช่าเซอร์วิสอพาร์ตเมนต์หรู 3 เดือน",
+                        hint: "เน้นความสบายใจ หนีไปอยู่ชั่วคราว",
+                        baseAmount: -250000,
+                        extraAmount: -300000,
+                        isGood: false,
+                        story: "จ่ายซ้ำซ้อน! เสียทั้งค่าเช่าห้องหรู 250,000 ฿ แล้วยังต้องกลับมาจ่ายค่าซ่อมบ้านที่ทิ้งร้างไว้อีก 300,000 ฿!"
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "ด่านที่ 4: เพื่อนสนิททักมายืมเงิน 400,000 ฿!",
+                desc: "เพื่อนรักสมัยเรียนทักแชทขอยืมเงิน 400,000 บาท บอกเดือนหน้าจะคืนพร้อมดอกเบี้ย คุณจะตัดสินใจอย่างไร?",
+                choices: [
+                    {
+                        id: "c4_refuse",
+                        icon: "🙅‍♂️",
+                        title: "ปฏิเสธอย่างนุ่มนวล",
+                        hint: "รักษาความสัมพันธ์และรักษาเงินต้นไว้",
+                        baseAmount: 0,
+                        extraAmount: 0,
+                        isGood: true,
+                        story: "ปลอดภัยไร้ความเสี่ยง! ปฏิเสธอย่างสุภาพ เงินในบัญชีอยู่ครบทุกบาททุกสตางค์ (0 ฿ ไม่ได้ไม่เสีย)!"
+                    },
+                    {
+                        id: "c4_contract",
+                        icon: "📝",
+                        title: "จ้างทนายทำสัญญากู้ + จดจำนองค้ำประกัน",
+                        hint: "เสียค่าธรรมเนียมสัญญา 30,000 ฿ แต่ปลอดภัย 100%",
+                        baseAmount: -30000,
+                        extraAmount: 150000,
+                        isGood: true,
+                        story: "มืออาชีพตัวจริง! จ่ายค่าทำสัญญา 30,000 ฿ เพื่อนจึงรีบนำเงินต้นมาคืนครบพร้อมดอกเบี้ย +150,000 ฿!"
+                    },
+                    {
+                        id: "c4_transfer",
+                        icon: "💸",
+                        title: "โอนให้ทันที 400,000 ฿ ด้วยความไว้ใจ",
+                        hint: "เพื่อนกันไม่ต้องมีสัญญาให้เสียความรู้สึก",
+                        baseAmount: -400000,
+                        extraAmount: -100000,
+                        isGood: false,
+                        story: "สูญเงินฟรี! เพื่อนบล็อกไลน์หนีหาย แถมคุณยังต้องเสียเงินจ้างทนายตามทวงหนี้แต่ฟ้องไม่ได้เพราะไม่มีหลักฐาน!"
+                    },
+                    {
+                        id: "c4_guarantor",
+                        icon: "🤝",
+                        title: "ให้ยืมบางส่วน 150,000 ฿ แบบปากเปล่า",
+                        hint: "ช่วยเท่าที่ไหว ไม่ได้ทำสัญญาเป็นลายลักษณ์อักษร",
+                        baseAmount: -150000,
+                        extraAmount: -250000,
+                        isGood: false,
+                        story: "เจ็บซ้ำสอง! เพื่อนไม่คืนเงิน 150,000 ฿ แถมเอาชื่อคุณไปแอบอ้างค้ำประกันเงินกู้นอกระบบจนเจ้าหนี้มาทวงถึงบ้าน!"
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "ด่านที่ 5: วางแผนสุขภาพ & ประกันชีวิต",
+                desc: "ทำงานบัญชีหนักจนเริ่มปวดหลังและพักผ่อนน้อย! เลือกแพ็กเกจดูแลสุขภาพและประกันที่เหมาะกับงบของคุณ",
+                choices: [
+                    {
+                        id: "c5_healthins",
+                        icon: "🛡️",
+                        title: "ทำประกันสุขภาพเหมาจ่าย + ตรวจสุขภาพประจำปี",
+                        hint: "โอนย้ายความเสี่ยงและลดหย่อนภาษีได้",
+                        baseAmount: -220000,
+                        extraAmount: 150000,
+                        isGood: true,
+                        story: "คุ้มค่าสองต่อ! ปลายปีป่วยต้องผ่าตัดไส้ติ่ง ประกันจ่ายให้ทั้งหมด แถมเอาเบี้ยประกันไปลดหย่อนภาษีได้เงินคืนอีก +150,000 ฿!"
+                    },
+                    {
+                        id: "c5_supplement",
+                        icon: "💊",
+                        title: "เหมาซื้ออาหารเสริม & ยาบำรุงตามเน็ต",
+                        hint: "กินตามรีวิวอินฟลูเอนเซอร์",
+                        baseAmount: -120000,
+                        extraAmount: -380000,
+                        isGood: false,
+                        story: "เข้าโรงพยาบาลด่วน! อาหารเสริมไม่ได้มาตรฐานทำค่าตับพุ่งสูง ต้องแอดมิทนอนโรงพยาบาลเอกชนจ่ายค่ารักษาเองอ่วม!"
+                    },
+                    {
+                        id: "c5_gym",
+                        icon: "🏋️",
+                        title: "สมัครฟิตเนสหรูรายปี + เทรนเนอร์ส่วนตัว",
+                        hint: "ออกกำลังกายสร้างกล้ามเนื้อให้แข็งแรง",
+                        baseAmount: -180000,
+                        extraAmount: -60000,
+                        isGood: true,
+                        story: "สุขภาพแข็งแรงขึ้นมาก! จ่ายค่าสมาชิก 180,000 ฿ มีแค่ค่าชุดกีฬาและเวย์โปรตีนเพิ่มนิดหน่อย ไม่ป่วยเข้าโรงพยาบาลเลย!"
+                    },
+                    {
+                        id: "c5_spa",
+                        icon: "💆",
+                        title: "ซื้อคอร์สนวดสปา & ออฟฟิศซินโดรมสุดหรู",
+                        hint: "เน้นผ่อนคลายความเครียดจากการปิดงบ",
+                        baseAmount: -260000,
+                        extraAmount: -280000,
+                        isGood: false,
+                        story: "หักมุม! คลินิกสปาปิดตัวหนีหลังขายคอร์ส แถมคุณยังปวดหลังเรื้อรังจนต้องไปทำกายภาพบำบัดที่โรงพยาบาลเพิ่มอีก!"
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "ด่านที่ 6: ซื้อลอตเตอรี่เสี่ยงโชค!",
+                desc: "🎫 แวะแผงลอตเตอรี่หน้าตลาด! เลือกเลขเด็ด 1 ใน 9 หมายเลข (ใบละ 100,000 ฿) หรือเลือกไม่ซื้อเก็บเงินไว้ก่อน!",
+                isLotteryPick: true,
+                choices: [
+                    { id: "lotto_0", icon: "🎫", title: "เลขเด็ด 09", hint: "เลขก้าวหน้า", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 09 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_1", icon: "🎫", title: "เลขเด็ด 19", hint: "เลขดุลบัญชี", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 19 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_2", icon: "🎫", title: "เลขเด็ด 24", hint: "เลขมงคล", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 24 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_3", icon: "🎫", title: "เลขเด็ด 36", hint: "เลขเสน่ห์", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 36 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_4", icon: "🎫", title: "เลขเด็ด 42", hint: "เลขคำตอบจักรวาล", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 42 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_5", icon: "🎫", title: "เลขเด็ด 55", hint: "เลขหัวเราะร่า", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 55 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_6", icon: "🎫", title: "เลขเด็ด 68", hint: "เลขรวยไม่หยุด", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 68 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_7", icon: "🎫", title: "เลขเด็ด 77", hint: "เลขโชคสองชั้น", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 77 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_8", icon: "🎫", title: "เลขเด็ด 88", hint: "เลขอินฟินิตี้", baseAmount: -100000, extraAmount: 0, isGood: true, story: "บันทึกสลากเลข 88 เรียบร้อย! หักค่าสลาก -100,000 ฿ รอลุ้นผลออกรางวัลใหญ่ในด่านที่ 9!" },
+                    { id: "lotto_none", icon: "💰", title: "ไม่ซื้อ เก็บเงินไว้ก่อน", hint: "ไม่เสี่ยงโชค เก็บเงินสดไว้กับตัว", baseAmount: 0, extraAmount: 0, isGood: true, story: "เลือกเก็บเงินไว้ในบัญชีปลอดภัย ไม่เสียเงินซื้อสลาก (0 ฿)!" }
+                ]
+            },
+            {
+                id: 7,
+                title: "ด่านที่ 7: ลงทุนเปิดธุรกิจเสริม",
+                desc: "นำเงินเก็บมาลงทุนต่อยอดธุรกิจ! ทั้ง 4 ทางเลือกใช้เงินทุนไม่เท่ากัน ใครวิเคราะห์จุดคุ้มทุนแม่นกว่ากัน?",
+                choices: [
+                    {
+                        id: "c7_firm",
+                        icon: "💼",
+                        title: "เปิดสำนักงานรับทำบัญชี & วางแผนภาษี",
+                        hint: "ใช้ความถนัดในวิชาชีพนักบัญชี",
+                        baseAmount: -450000,
+                        extraAmount: 1100000,
+                        isGood: true,
+                        story: "กำไรพุ่งกระฉูด! ลูกค้า SMEs มาใช้บริการเพียบ ทำกำไรสุทธิเข้าบัญชีเน้นๆ +1,100,000 ฿!"
+                    },
+                    {
+                        id: "c7_cafe",
+                        icon: "☕",
+                        title: "เปิดคาเฟ่สุดชิคตามกระแสโซเชียล",
+                        hint: "ร้านสวยถ่ายรูปปัง คนเช็กอินเยอะ",
+                        baseAmount: -600000,
+                        extraAmount: -250000,
+                        isGood: false,
+                        story: "ขายดีแต่เจ๊ง! ไม่ได้คำนวณต้นทุนแฝงและค่าเสื่อมราคาเครื่องชงกาแฟ ขาดทุนสะสมจนต้องควักเงินเพิ่มอีก!"
+                    },
+                    {
+                        id: "c7_ponzi",
+                        icon: "💎",
+                        title: "ลงทุนกองทุนคริปโตการันตีกำไร 50% ต่อเดือน",
+                        hint: "ไม่ต้องทำงาน รอรับปันผลอย่างเดียว",
+                        baseAmount: -500000,
+                        extraAmount: -400000,
+                        isGood: false,
+                        story: "แชร์ลูกโซ่ชัดๆ! เจ้าของแพลตฟอร์มปิดเว็บหนี สูญเงินลงทุน 500,000 ฿ แถมโดนหลอกโอนค่าปลดล็อกถอนเงินเพิ่มอีก!"
+                    },
+                    {
+                        id: "c7_ecommerce",
+                        icon: "📦",
+                        title: "ขายสินค้าออนไลน์ + คุมต้นทุนสต็อกแม่นยำ",
+                        hint: "วิเคราะห์จุดคุ้มทุนชัดเจน",
+                        baseAmount: -350000,
+                        extraAmount: 850000,
+                        isGood: true,
+                        story: "ยอดขายปัง! บริหารสินค้าคงเหลือได้เยี่ยม ไม่จมทุน ได้รายรับกลับเข้ามา +850,000 ฿!"
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "ด่านที่ 8: เลือกคู่ชีวิต & สร้างครอบครัว",
+                desc: "ถึงเวลาเลือกคู่ชีวิตแล้ว! ความรักไม่มีราคาซื้อขาย แต่เลือกคนให้ดี ระวังดราม่าและค่าใช้จ่ายหลังแต่ง!",
+                hideChoicePrice: true,
+                choices: [
+                    {
+                        id: "c8_star",
+                        icon: "🎬",
+                        title: "ดาราซุปตาร์ชื่อดังโปรไฟล์หรู",
+                        hint: "หน้าตาดี ออกงานสังคมไม่อายใคร",
+                        baseAmount: -650000,
+                        extraAmount: -850000,
+                        isGood: false,
+                        story: "หักมุมช็อกวงการ!! ดาราคนนี้มีครอบครัวอยู่แล้ว! คุณโดนฟ้องคดีชู้สาวเรียกค่าเสียหายหมดตัวอีก 850,000 ฿!"
+                    },
+                    {
+                        id: "c8_acc",
+                        icon: "👓",
+                        title: "เพื่อนร่วมวิชาชีพนักบัญชีสายเป๊ะ",
+                        hint: "ช่วยกันทำบัญชีครัวเรือนและวางแผนอนาคต",
+                        baseAmount: -350000,
+                        extraAmount: 650000,
+                        isGood: true,
+                        story: "คู่สร้างคู่สม! ได้รับซองช่วยงานแต่ง + เงินขวัญถุงจากผู้ใหญ่ และช่วยกันบริหารพอร์ตลงทุนจนงอกเงย +650,000 ฿!"
+                    },
+                    {
+                        id: "c8_scammer",
+                        icon: "👜",
+                        title: "ไฮโซสายเปย์ที่รู้จักผ่านแอปหาคู่",
+                        hint: "อวดรถหรูและนาฬิกาแพงตลอดเวลา",
+                        baseAmount: -500000,
+                        extraAmount: -600000,
+                        isGood: false,
+                        story: "โดนหลอกให้รักแล้วเชิดเงิน! หลังจัดงานแต่งก็หอบสินสอดและรูดบัตรเครดิตของคุณหนีหายไปต่างประเทศ!"
+                    },
+                    {
+                        id: "c8_teacher",
+                        icon: "📚",
+                        title: "คุณครู / ข้าราชการสายอบอุ่น",
+                        hint: "ชีวิตเรียบง่าย มั่นคง สวัสดิการดี",
+                        baseAmount: -280000,
+                        extraAmount: 480000,
+                        isGood: true,
+                        story: "อบอุ่นและมั่นคง! ได้ซองงานแต่งคืนทุน แถมใช้สิทธิ์สวัสดิการคู่สมรสประหยัดค่าใช้จ่ายในบ้านได้เพียบ!"
+                    }
+                ]
+            },
+            {
+                id: 9,
+                title: "ด่านที่ 9: 🎰 วินาทีระทึก! ประกาศผลรางวัลลอตเตอรี่งวดพิเศษ!",
+                desc: "ถึงเวลาตรวจสลากที่คุณซื้อเก็บไว้ตั้งแต่ด่านที่ 6 แล้ว! รอลุ้นวงล้อหมุนออกรางวัลใหญ่ 1,500,000 ฿ พร้อมกันทั้งห้อง!",
+                isLotteryReveal: true,
+                choices: [
+                    {
+                        id: "c9_check",
+                        icon: "🎰",
+                        title: "ลุ้นผลออกรางวัลลอตเตอรี่งวดพิเศษ!",
+                        hint: "รางวัลเดียว 1,500,000 ฿!",
+                        baseAmount: 0,
+                        extraAmount: 0,
+                        isGood: true,
+                        story: "กำลังตรวจหมายเลขสลากของคุณ..."
+                    }
+                ]
+            },
+            {
+                id: 10,
+                title: "ด่านที่ 10: ตรวจสอบภาษีประจำปีก่อนปิดงบ!",
+                desc: "โค้งสุดท้ายของเกม! สรรพากรส่งหนังสือขอตรวจสอบเอกสารภาษีเงินได้ประจำปีของนักบัญชีทุกคน",
+                choices: [
+                    {
+                        id: "c10_perfect",
+                        icon: "🗂️",
+                        title: "ยื่นงบการเงิน & ใบกำกับภาษีครบทุกใบ",
+                        hint: "เก็บหลักฐานบัญชีครบถ้วนตามมาตรฐาน",
+                        baseAmount: 0,
+                        extraAmount: 500000,
+                        isGood: true,
+                        story: "สุดยอดนักบัญชีมือทอง! เอกสารเป๊ะ 100% แถมคำนวณแล้วจ่ายภาษีหัก ณ ที่จ่ายเกินไว้ จึงได้รับเงินคืนภาษีเข้าบัญชี +500,000 ฿!"
+                    },
+                    {
+                        id: "c10_consult",
+                        icon: "👨‍💼",
+                        title: "จ้างผู้สอบบัญชีรับอนุญาต (CPA) ตรวจซ้ำ",
+                        hint: "จ่ายค่าธรรมเนียมตรวจสอบเพื่อความชัวร์",
+                        baseAmount: -100000,
+                        extraAmount: 250000,
+                        isGood: true,
+                        story: "รอบคอบมาก! เสียค่าธรรมเนียม 100,000 ฿ แต่พบสิทธิ์ลดหย่อนที่ตกหล่น ทำให้ได้เงินคืนภาษีสุทธิกลับมาอีก +250,000 ฿!"
+                    },
+                    {
+                        id: "c10_fake",
+                        icon: "🧾",
+                        title: "ซื้อใบกำกับภาษีปลอมมาหักรายจ่าย",
+                        hint: "เสียค่าซื้อบิล 80,000 ฿ หวังลดภาษี",
+                        baseAmount: -80000,
+                        extraAmount: -1200000,
+                        isGood: false,
+                        story: "ผิดจรรยาบรรณร้ายแรง! ระบบ AI สรรพากรตรวจพบใบกำกับภาษีปลอม โดนปรับเบี้ยปรับ 2 เท่า + เงินเพิ่มอ่วม -1,200,000 ฿!"
+                    },
+                    {
+                        id: "c10_ignore",
+                        icon: "🙈",
+                        title: "จ่ายค่าปรับล่าช้าแบบเหมาจ่ายขั้นต่ำ",
+                        hint: "ยอมเสียค่าปรับเบื้องต้น 50,000 ฿",
+                        baseAmount: -50000,
+                        extraAmount: -800000,
+                        isGood: false,
+                        story: "โดนประเมินภาษีเหมาจ่ายขั้นสูงสุดพร้อมอายัดบัญชี! เสียค่าปรับส่งท้ายเกมเพิ่มอีก -800,000 ฿!"
+                    }
+                ]
+            }
+        ];
+
+        // ==================== GLOBAL GAME STATE ====================
+        const AVATARS = ["🦊", "🐼", "🦁", "🐯", "🐸", "🐨", "🦄", "🐙", "🐧", "🦖", "🤖", "👻"];
+        let isHost = true;
+        let roomPin = "";
+        let currentStageIndex = -1;
+        let isStageActive = false;
+        let timeLeft = 30;
+        let stageTimerInterval = null;
+        let winningLotteryNumbers = ["88"];
+
+        // Host State
+        let players = {};
+        let peer = null;
+        let broadcastChannel = null;
+        let playerConnections = {};
+
+        // Player State
+        let myPlayerId = "p_" + Math.random().toString(36).substring(2, 9);
+        let myName = "";
+        let myAvatar = AVATARS[0];
+        let myMoney = STARTING_CAPITAL;
+        let isBankrupt = false;
+        let hasAnsweredCurrent = false;
+        let hostConn = null;
+
+        // Audio Context & Background Music Engine
+        let soundEnabled = true;
+        let audioCtx = null;
+        let bgmInterval = null;
+        let bgmStep = 0;
+        let lotteryRollInterval = null;
+        let confettiAnimId = null;
+
+        // ==================== AUDIO & BGM SYNTHESIZER ENGINE ====================
+        function initAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) audioCtx = new AudioContext();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('btn-sound').textContent = soundEnabled ? '🔊' : '🔇';
+            if (!soundEnabled) {
+                stopBgm();
+            } else if (isHost && isStageActive) {
+                startBgm('play');
+            }
+        }
+
+        function stopBgm() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+        }
+
+        function startBgm(mode = 'play') {
+            stopBgm();
+            if (!soundEnabled || !isHost) return;
+            bgmStep = 0;
+            const playNotes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00];
+            const suspenseNotes = [130.81, 138.59, 146.83, 155.56, 164.81, 174.61, 185.00, 196.00];
+            const tempo = mode === 'suspense' ? 140 : 280;
+
+            bgmInterval = setInterval(() => {
+                if (!soundEnabled) return;
+                try {
+                    initAudio();
+                    if (!audioCtx) return;
+                    const notes = mode === 'suspense' ? suspenseNotes : playNotes;
+                    const freq = notes[bgmStep % notes.length];
+                    bgmStep++;
+
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = mode === 'suspense' ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(mode === 'suspense' ? 0.09 : 0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (tempo / 1000) * 0.9);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + (tempo / 1000) * 0.9);
+                } catch (e) {}
+            }, tempo);
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'good') {
+                    const notes = [523.25, 659.25, 783.99, 1046.5];
+                    notes.forEach((f, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(f, now + i * 0.09);
+                        gain.gain.setValueAtTime(0.18, now + i * 0.09);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.09 + 0.25);
+                        osc.start(now + i * 0.09);
+                        osc.stop(now + i * 0.09 + 0.25);
+                    });
+                } else if (type === 'bad') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(240, now);
+                    osc.frequency.linearRampToValueAtTime(130, now + 0.4);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'tick') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'drumroll') {
+                    for (let i = 0; i < 16; i++) {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(140 + i * 10, now + i * 0.07);
+                        gain.gain.setValueAtTime(0.14, now + i * 0.07);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.06);
+                        osc.start(now + i * 0.07);
+                        osc.stop(now + i * 0.07 + 0.06);
+                    }
+                } else if (type === 'fanfare') {
+                    const fanfareNotes = [523.25, 523.25, 523.25, 659.25, 783.99, 659.25, 1046.50];
+                    const times = [0, 0.12, 0.24, 0.38, 0.55, 0.72, 0.90];
+                    const durs = [0.1, 0.1, 0.12, 0.15, 0.15, 0.15, 0.7];
+                    fanfareNotes.forEach((f, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(f, now + times[idx]);
+                        gain.gain.setValueAtTime(0.18, now + times[idx]);
+                        gain.gain.exponentialRampToValueAtTime(0.005, now + times[idx] + durs[idx]);
+                        osc.start(now + times[idx]);
+                        osc.stop(now + times[idx] + durs[idx]);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        // ==================== UTILITIES ====================
+        function formatMoney(num) {
+            const sign = num < 0 ? "-" : "";
+            return sign + Math.abs(Math.round(num)).toLocaleString('th-TH') + " ฿";
+        }
+
+        function formatSignedMoney(num) {
+            if (num === 0) return "0 ฿";
+            const sign = num > 0 ? "+" : "-";
+            return sign + Math.abs(Math.round(num)).toLocaleString('th-TH') + " ฿";
+        }
+
+        function hideAllScreens() {
+            const screens = [
+                'role-screen',
+                'host-lobby-screen',
+                'intro-accountant-screen',
+                'player-join-screen',
+                'player-waiting-screen',
+                'live-stage-screen',
+                'player-reveal-screen',
+                'player-bankrupt-screen',
+                'host-leaderboard-screen'
+            ];
+            screens.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+        }
+
+        function showScreen(id) {
+            hideAllScreens();
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+        }
+
+        // ==================== INITIALIZATION & AUTO-SPLIT HOST vs PLAYER ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAvatarPicker();
+
+            const currentHref = window.location.href;
+            if (currentHref.startsWith('http') && !currentHref.includes('srcdoc') && !currentHref.includes('googleusercontent')) {
+                const cleanUrl = currentHref.split('?')[0];
+                const urlInput = document.getElementById('host-base-url-input');
+                if (urlInput) urlInput.value = cleanUrl;
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const pinParam = urlParams.get('pin');
+            const modeParam = urlParams.get('mode');
+            const isMobilePhone = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+            if (pinParam || modeParam === 'player' || isMobilePhone) {
+                initPlayerJoinScreen(false, pinParam || "");
+            } else {
+                initHostLobby();
+            }
+        });
+
+        function switchRoleManual() {
+            playSound('click');
+            clearInterval(stageTimerInterval);
+            clearInterval(lotteryRollInterval);
+            stopBgm();
+            if (isHost) {
+                initPlayerJoinScreen(false, roomPin);
+            } else {
+                initHostLobby();
+            }
+        }
+
+        // ==================== HOST LOBBY, PEERJS & GAME FLOW ====================
+        function initHostLobby() {
+            isHost = true;
+            currentStageIndex = -1;
+            isStageActive = false;
+            players = {};
+            playerConnections = {};
+            clearInterval(stageTimerInterval);
+            clearInterval(lotteryRollInterval);
+            stopBgm();
+
+            roomPin = Math.floor(100000 + Math.random() * 900000).toString();
+
+            document.getElementById('role-badge').textContent = "🖥️ โหมดคนคุมเกม (HOST จอใหญ่)";
+            document.getElementById('header-pin-pill').classList.remove('hidden');
+            document.getElementById('header-pin-text').textContent = roomPin;
+            document.getElementById('header-player-money-pill').classList.add('hidden');
+            document.getElementById('lobby-pin-display').textContent = roomPin;
+
+            showScreen('host-lobby-screen');
+            regenerateQRCode();
+            renderLobbyPlayers();
+            setupHostNetworking();
+        }
+
+        function regenerateQRCode() {
+            const container = document.getElementById('qrcode-container');
+            if (!container) return;
+            container.innerHTML = "";
+            const baseUrl = (document.getElementById('host-base-url-input').value || "https://sites.google.com/ku.th/life-path-simulator").trim();
+            const separator = baseUrl.includes('?') ? '&' : '?';
+            const fullJoinUrl = `${baseUrl}${separator}mode=player&pin=${roomPin}`;
+
+            try {
+                new QRCode(container, {
+                    text: fullJoinUrl,
+                    width: 190,
+                    height: 190,
+                    colorDark: "#0f172a",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } catch (e) {
+                container.innerHTML = `<div class="p-4 text-xs font-bold text-slate-500">รหัสห้อง PIN: ${roomPin}</div>`;
+            }
+        }
+
+        function setupHostNetworking() {
+            const statusEl = document.getElementById('peer-status-text');
+
+            try {
+                if (broadcastChannel) broadcastChannel.close();
+                broadcastChannel = new BroadcastChannel('lifepath_room_' + roomPin);
+                broadcastChannel.onmessage = (event) => {
+                    handleIncomingPlayerMessage(event.data, null);
+                };
+            } catch (e) {}
+
+            try {
+                if (peer) peer.destroy();
+                const hostPeerId = "ku-lifepath-host-" + roomPin;
+                peer = new Peer(hostPeerId);
+
+                peer.on('open', () => {
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-ping"></span> ห้องออนไลน์พร้อมรับผู้เล่นข้ามเครื่องแล้ว! (PIN: ${roomPin})`;
+                    }
+                });
+
+                peer.on('connection', (conn) => {
+                    conn.on('data', (data) => {
+                        handleIncomingPlayerMessage(data, conn);
+                    });
+                });
+
+                peer.on('error', () => {
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span> พร้อมเล่นในโหมดห้องจำลอง/แท็บเดียวกัน (PIN: ${roomPin})`;
+                    }
+                });
+            } catch (e) {}
+        }
+
+        function broadcastToPlayers(payload) {
+            try {
+                if (broadcastChannel) broadcastChannel.postMessage(payload);
+            } catch (e) {}
+            Object.values(playerConnections).forEach(conn => {
+                try {
+                    if (conn && conn.open) conn.send(payload);
+                } catch (e) {}
+            });
+        }
+
+        function handleIncomingPlayerMessage(data, conn) {
+            if (!data || !data.type) return;
+
+            if (data.type === 'JOIN_ROOM') {
+                if (conn) playerConnections[data.playerId] = conn;
+                if (!players[data.playerId]) {
+                    players[data.playerId] = {
+                        id: data.playerId,
+                        name: data.name || "ผู้เล่น",
+                        avatar: data.avatar || "🦊",
+                        money: STARTING_CAPITAL,
+                        prevMoney: STARTING_CAPITAL,
+                        isBankrupt: false,
+                        isBot: false,
+                        answeredStage: -1,
+                        currentChoiceIdx: -1,
+                        lotteryNumber: null,
+                        lastChoiceTitle: "-",
+                        lastBase: 0,
+                        lastExtra: 0,
+                        lastDelta: 0,
+                        lastIsGood: true,
+                        lastStory: ""
+                    };
+                    playSound('good');
+                    renderLobbyPlayers();
+                }
+                if (currentStageIndex === -1 && !document.getElementById('intro-accountant-screen').classList.contains('hidden')) {
+                    const syncMsg = { type: 'SHOW_INTRO', startingMoney: STARTING_CAPITAL };
+                    if (conn && conn.open) conn.send(syncMsg);
+                } else if (currentStageIndex >= 0 && isStageActive) {
+                    const syncMsg = { type: 'STAGE_START', stageIndex: currentStageIndex };
+                    if (conn && conn.open) conn.send(syncMsg);
+                }
+            } else if (data.type === 'SUBMIT_ANSWER') {
+                const p = players[data.playerId];
+                if (p && !p.isBankrupt && isStageActive && data.stageIndex === currentStageIndex && p.answeredStage !== currentStageIndex) {
+                    p.answeredStage = currentStageIndex;
+                    p.currentChoiceIdx = data.choiceIndex;
+                    playSound('click');
+                    updateHostAnswerCounter();
+                    checkAllPlayersAnswered();
+                }
+            }
+        }
+
+        function renderLobbyPlayers() {
+            const list = Object.values(players);
+            document.getElementById('lobby-player-count').textContent = list.length;
+            const grid = document.getElementById('lobby-players-grid');
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-400">
+                        <div class="text-4xl mb-2 animate-bounce">📱</div>
+                        <p class="font-semibold">ยังไม่มีผู้เล่นเข้ามาในห้อง...</p>
+                        <p class="text-xs mt-1">ให้น้องๆ สแกน QR Code ด้านซ้าย หรือกดปุ่ม "+เพิ่มบอท 4 คน" เพื่อทดสอบ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => `
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 flex items-center gap-2.5 shadow-sm animate-pop-in">
+                    <span class="text-2xl">${p.avatar}</span>
+                    <div class="overflow-hidden">
+                        <p class="font-extrabold text-sm text-slate-800 truncate">${p.name}</p>
+                        <p class="text-[10px] font-bold ${p.isBot ? 'text-amber-600' : 'text-emerald-600'}">
+                            ${p.isBot ? '🤖 บอททดสอบ' : '📱 พร้อมลุย!'}
+                        </p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addSimulatedBots() {
+            initAudio();
+            playSound('good');
+            const botProfiles = [
+                { name: "น้องเดบิต", avatar: "🦊" },
+                { name: "พี่เครดิต", avatar: "🐼" },
+                { name: "เจ้าสัวน้อย", avatar: "🦁" },
+                { name: "สายเปย์ตัวตึง", avatar: "🐯" }
+            ];
+            botProfiles.forEach((b, i) => {
+                const id = "bot_" + Date.now() + "_" + i;
+                players[id] = {
+                    id,
+                    name: b.name,
+                    avatar: b.avatar,
+                    money: STARTING_CAPITAL,
+                    prevMoney: STARTING_CAPITAL,
+                    isBankrupt: false,
+                    isBot: true,
+                    answeredStage: -1,
+                    currentChoiceIdx: -1,
+                    lotteryNumber: null,
+                    lastChoiceTitle: "-",
+                    lastBase: 0,
+                    lastExtra: 0,
+                    lastDelta: 0,
+                    lastIsGood: true,
+                    lastStory: ""
+                };
+            });
+            renderLobbyPlayers();
+        }
+
+        function openPlayerSimulatorTab() {
+            playSound('click');
+            const baseUrl = window.location.href.split('?')[0];
+            window.open(`${baseUrl}?mode=player&pin=${roomPin}`, '_blank');
+        }
+
+        function hostStartGame() {
+            initAudio();
+            if (Object.keys(players).length === 0) {
+                addSimulatedBots();
+            }
+            playSound('fanfare');
+
+            Object.values(players).forEach(p => {
+                p.money = STARTING_CAPITAL;
+                p.prevMoney = STARTING_CAPITAL;
+                p.isBankrupt = false;
+                p.answeredStage = -1;
+                p.currentChoiceIdx = -1;
+                p.lotteryNumber = null;
+            });
+
+            const allLottoNums = STAGES[5].choices
+                .filter(c => c.id !== "lotto_none")
+                .map(c => c.title.replace("เลขเด็ด ", "").trim());
+            const shuffled = [...allLottoNums].sort(() => Math.random() - 0.5);
+            winningLotteryNumbers = [shuffled[0]];
+
+            showScreen('intro-accountant-screen');
+            document.getElementById('host-intro-controls').classList.remove('hidden');
+            document.getElementById('player-intro-wait-text').classList.add('hidden');
+
+            broadcastToPlayers({ type: 'SHOW_INTRO', startingMoney: STARTING_CAPITAL });
+        }
+
+        function hostProceedToStageOne() {
+            playSound('click');
+            startHostStage(0);
+        }
+
+        function startHostStage(stageIdx) {
+            currentStageIndex = stageIdx;
+            isStageActive = true;
+            timeLeft = 30;
+            clearInterval(stageTimerInterval);
+            clearInterval(lotteryRollInterval);
+
+            const stage = STAGES[stageIdx];
+
+            // Record previous money before this stage settles
+            Object.values(players).forEach(p => {
+                p.prevMoney = p.money;
+                p.answeredStage = -1;
+                p.currentChoiceIdx = -1;
+            });
+
+            showScreen('live-stage-screen');
+            renderStageContent(stage, true);
+            updateHostAnswerCounter();
+            updateTimerUI();
+
+            broadcastToPlayers({ type: 'STAGE_START', stageIndex: stageIdx });
+
+            // Special Stage 9: Auto-roll lottery reel for 5 seconds, then freeze and show winning number & winners!
+            if (stage.isLotteryReveal) {
+                startBgm('suspense');
+                const lottoBox = document.getElementById('host-lottery-roll-box');
+                const reelEl = document.getElementById('lotto-reel-0');
+                const titleEl = document.getElementById('host-lottery-roll-title');
+                const hintEl = document.getElementById('host-lottery-roll-hint');
+                const winnersListEl = document.getElementById('host-lottery-winners-list');
+                const afterActions = document.getElementById('host-lottery-after-reveal-actions');
+                const finishBtn = document.getElementById('btn-host-finish-stage');
+
+                lottoBox.classList.remove('hidden');
+                afterActions.classList.add('hidden');
+                if (winnersListEl) {
+                    winnersListEl.classList.add('hidden');
+                    winnersListEl.innerHTML = "";
+                }
+                if (finishBtn) finishBtn.classList.add('hidden');
+
+                titleEl.textContent = "กำลังหมุนวงล้อสุ่มหมายเลขผู้โชคดีเพียง 1 เดียว (5 วินาที)...";
+                hintEl.textContent = "⏳ รอวงล้อหมุนครบ 5 วินาทีเพื่อหยุดโชว์หมายเลขที่ถูกรางวัล...";
+
+                const allLottoNums = STAGES[5].choices
+                    .filter(c => c.id !== "lotto_none")
+                    .map(c => c.title.replace("เลขเด็ด ", "").trim());
+
+                let rollTick = 0;
+                lotteryRollInterval = setInterval(() => {
+                    reelEl.textContent = allLottoNums[rollTick % allLottoNums.length];
+                    rollTick++;
+                }, 70);
+
+                // Stop automatically after 5 seconds and display winning number + winners!
+                setTimeout(() => {
+                    if (!isStageActive || currentStageIndex !== stageIdx) return;
+                    clearInterval(lotteryRollInterval);
+                    lotteryRollInterval = null;
+                    stopBgm();
+                    playSound('fanfare');
+
+                    const winNum = winningLotteryNumbers[0];
+                    reelEl.textContent = winNum;
+                    reelEl.classList.add('scale-110', 'bg-amber-100');
+                    titleEl.textContent = `🎉 หมายเลขรางวัลใหญ่ที่ออกคือ "${winNum}" !!`;
+
+                    // Settle results immediately so winners get +1,500,000 ฿
+                    settleCurrentStageResults();
+
+                    const winners = Object.values(players).filter(p => !p.isBankrupt && p.lotteryNumber === winNum);
+                    if (winnersListEl) {
+                        winnersListEl.classList.remove('hidden');
+                        if (winners.length > 0) {
+                            winnersListEl.innerHTML = `
+                                <p class="text-sm font-black text-emerald-700 mb-2">🎊 ผู้โชคดีถูกรางวัลรับเงิน +1,500,000 ฿ ทันที!</p>
+                                <div class="space-y-1.5">
+                                    ${winners.map(w => `
+                                        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2">
+                                            <span class="font-extrabold text-sm">${w.avatar} ${w.name}</span>
+                                            <span class="font-black text-sm text-emerald-700">+1,500,000 ฿ (รวม ${formatMoney(w.money)})</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `;
+                        } else {
+                            winnersListEl.innerHTML = `<p class="text-sm font-bold text-slate-600">😅 งวดนี้ไม่มีใครซื้อเลข "${winNum}" เลย! เงินรางวัลทบยอดเข้าคลัง!</p>`;
+                        }
+                    }
+
+                    hintEl.textContent = "✅ ตรวจผลรางวัลเรียบร้อย! กดปุ่มด้านล่างเพื่อไปดูตารางสรุปเงินรวม";
+                    afterActions.classList.remove('hidden');
+                }, 5000);
+            } else {
+                startBgm('play');
+                const finishBtn = document.getElementById('btn-host-finish-stage');
+                if (finishBtn) finishBtn.classList.remove('hidden');
+            }
+
+            // Simulate bot answers between 1.5s and 4.5s
+            Object.values(players).forEach(p => {
+                if (p.isBot && !p.isBankrupt) {
+                    const delay = 1500 + Math.random() * 3000;
+                    setTimeout(() => {
+                        if (isStageActive && currentStageIndex === stageIdx && p.answeredStage !== stageIdx) {
+                            p.answeredStage = stageIdx;
+                            p.currentChoiceIdx = Math.floor(Math.random() * stage.choices.length);
+                            updateHostAnswerCounter();
+                            checkAllPlayersAnswered();
+                        }
+                    }, delay);
+                }
+            });
+
+            // 30-second countdown timer
+            stageTimerInterval = setInterval(() => {
+                if (!isStageActive) {
+                    clearInterval(stageTimerInterval);
+                    return;
+                }
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    playSound('tick');
+                }
+                if (timeLeft <= 0) {
+                    clearInterval(stageTimerInterval);
+                    if (stage.isLotteryReveal) {
+                        if (lotteryRollInterval) {
+                            clearInterval(lotteryRollInterval);
+                            lotteryRollInterval = null;
+                        }
+                        settleCurrentStageResults();
+                        renderHostLeaderboard();
+                    } else {
+                        hostFinishCurrentStage();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const el = document.getElementById('stage-timer-text');
+            if (el) el.textContent = `${Math.max(0, timeLeft)} วิ`;
+        }
+
+        function updateHostAnswerCounter() {
+            const activeList = Object.values(players).filter(p => !p.isBankrupt);
+            const answeredCount = activeList.filter(p => p.answeredStage === currentStageIndex).length;
+            const el = document.getElementById('host-answer-count-text');
+            if (el) el.textContent = `${answeredCount} / ${activeList.length}`;
+        }
+
+        function checkAllPlayersAnswered() {
+            const stage = STAGES[currentStageIndex];
+            if (stage && stage.isLotteryReveal) return;
+            const activeList = Object.values(players).filter(p => !p.isBankrupt);
+            if (activeList.length > 0 && activeList.every(p => p.answeredStage === currentStageIndex)) {
+                setTimeout(() => {
+                    if (isStageActive) hostFinishCurrentStage();
+                }, 700);
+            }
+        }
+
+        function settleCurrentStageResults() {
+            if (!isStageActive) return;
+            isStageActive = false;
+            clearInterval(stageTimerInterval);
+            stopBgm();
+
+            const stage = STAGES[currentStageIndex];
+            const playerRecords = {};
+
+            Object.values(players).forEach(p => {
+                if (p.isBankrupt) {
+                    playerRecords[p.id] = {
+                        isBankrupt: true,
+                        money: p.money,
+                        lastChoiceTitle: p.lastChoiceTitle,
+                        lastDelta: p.lastDelta
+                    };
+                    return;
+                }
+
+                const chosenIdx = (p.answeredStage === currentStageIndex && p.currentChoiceIdx >= 0)
+                    ? p.currentChoiceIdx
+                    : Math.floor(Math.random() * stage.choices.length);
+
+                const choice = stage.choices[chosenIdx] || stage.choices[0];
+                let baseAmt = choice.baseAmount;
+                let extraAmt = choice.extraAmount;
+                let story = choice.story;
+                let isGood = choice.isGood;
+                let choiceTitle = choice.title;
+
+                if (stage.isLotteryPick) {
+                    if (choice.id === "lotto_none") {
+                        p.lotteryNumber = null;
+                    } else {
+                        p.lotteryNumber = choice.title.replace("เลขเด็ด ", "").trim();
+                    }
+                } else if (stage.isLotteryReveal) {
+                    const winNum = winningLotteryNumbers[0];
+                    if (!p.lotteryNumber) {
+                        baseAmt = 0;
+                        extraAmt = 0;
+                        isGood = true;
+                        choiceTitle = "ไม่ได้ซื้อสลากไว้";
+                        story = `เลขที่ออกงวดนี้คือ "${winNum}"! คุณไม่ได้ซื้อสลากไว้ในด่านที่ 6 จึงไม่เสียเงินและไม่ได้รับรางวัล`;
+                    } else if (p.lotteryNumber === winNum) {
+                        baseAmt = 0;
+                        extraAmt = 1500000;
+                        isGood = true;
+                        choiceTitle = `ถูกรางวัลใหญ่เลข ${p.lotteryNumber}!`;
+                        story = `🎊 เฮลั่นห้อง!! สลากเลข "${p.lotteryNumber}" ของคุณตรงกับรางวัลใหญ่เป๊ะ! รับเงินรางวัลเข้าบัญชีทันที +1,500,000 ฿!`;
+                    } else {
+                        baseAmt = 0;
+                        extraAmt = 0;
+                        isGood = false;
+                        choiceTitle = `สลากเลข ${p.lotteryNumber} (ไม่ถูกรางวัล)`;
+                        story = `เฉียดไปนิดเดียว! เลขที่ออกงวดนี้คือ "${winNum}" ส่วนสลากของคุณคือ "${p.lotteryNumber}" ไม่ถูกรางวัลในงวดนี้`;
+                    }
+                }
+
+                const delta = baseAmt + extraAmt;
+                p.money += delta;
+                p.lastChoiceTitle = choiceTitle;
+                p.lastBase = baseAmt;
+                p.lastExtra = extraAmt;
+                p.lastDelta = delta;
+                p.lastIsGood = isGood;
+                p.lastStory = story;
+
+                if (p.money < 0) {
+                    p.isBankrupt = true;
+                }
+
+                playerRecords[p.id] = {
+                    isBankrupt: p.isBankrupt,
+                    money: p.money,
+                    lastChoiceTitle: choiceTitle,
+                    lastBase: baseAmt,
+                    lastExtra: extraAmt,
+                    lastDelta: delta,
+                    lastIsGood: isGood,
+                    lastStory: story
+                };
+            });
+
+            broadcastToPlayers({
+                type: 'STAGE_RESULTS',
+                stageIndex: currentStageIndex,
+                records: playerRecords
+            });
+        }
+
+        function hostFinishCurrentStage() {
+            settleCurrentStageResults();
+            renderHostLeaderboard();
+        }
+
+        function renderHostLeaderboard() {
+            showScreen('host-leaderboard-screen');
+            const stage = STAGES[currentStageIndex];
+            const isFinalStage = (currentStageIndex === STAGES.length - 1);
+
+            document.getElementById('lb-stage-badge').textContent = isFinalStage
+                ? "🏁 สรุปผลประกอบการสุดท้าย (จบครบทั้ง 10 ด่าน!)"
+                : `สรุปอันดับหลังจบด่านที่ ${currentStageIndex + 1} / ${STAGES.length}`;
+
+            document.getElementById('lb-main-title').textContent = isFinalStage
+                ? "🏆 ผลสรุปแชมป์นักวางแผนการเงินแห่งปี!"
+                : "📊 อันดับความมั่งคั่งล่าสุด (Real-time Leaderboard)";
+
+            const nextBtn = document.getElementById('btn-host-next-stage');
+            if (isFinalStage) {
+                nextBtn.textContent = "🔄 เริ่มเกมรอบใหม่ (สร้างห้องใหม่)";
+                nextBtn.onclick = () => initHostLobby();
+            } else {
+                nextBtn.textContent = `➡️ ไปด่านที่ ${currentStageIndex + 2} เลย!`;
+                nextBtn.onclick = () => hostNextStage();
+            }
+
+            const sortedPlayers = Object.values(players).sort((a, b) => b.money - a.money);
+
+            // Top 5 Richest with Animated Money Counter & Simple Up/Down Arrow
+            const top5 = sortedPlayers.slice(0, 5);
+            document.getElementById('top-players-list').innerHTML = top5.map((p, idx) => {
+                const currentRank = idx + 1;
+                const prevMoney = (p.prevMoney !== undefined) ? p.prevMoney : p.money;
+                const moneyDiff = p.money - prevMoney;
+                let arrowHtml = `<span class="text-xs font-bold text-slate-400">➖</span>`;
+                if (moneyDiff > 0) {
+                    arrowHtml = `<span class="animate-arrow-up text-sm font-black text-emerald-600">▲</span>`;
+                } else if (moneyDiff < 0) {
+                    arrowHtml = `<span class="animate-arrow-down text-sm font-black text-rose-600">▼</span>`;
+                }
+                const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${currentRank}`;
+                const bankruptBadge = p.isBankrupt ? `<span class="ml-1.5 text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">💀 ล้มละลาย</span>` : "";
+
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 border border-emerald-200 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <span class="text-xl font-black w-8 text-center">${medal}</span>
+                            <span class="text-2xl">${p.avatar}</span>
+                            <div class="truncate">
+                                <p class="font-extrabold text-sm text-slate-800 truncate">${p.name}${bankruptBadge}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${p.lastChoiceTitle}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="top-money-${p.id}" class="font-black text-sm sm:text-base ${p.money < 0 ? 'text-rose-600' : 'text-emerald-700'}">${formatMoney(prevMoney)}</span>
+                            ${arrowHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Bottom 3 Lowest / Bankrupt
+            const bottom3 = [...sortedPlayers].reverse().slice(0, 3);
+            document.getElementById('bottom-players-list').innerHTML = bottom3.map((p) => {
+                const actualRank = sortedPlayers.findIndex(item => item.id === p.id) + 1;
+                const prevMoney = (p.prevMoney !== undefined) ? p.prevMoney : p.money;
+                const moneyDiff = p.money - prevMoney;
+                let arrowHtml = `<span class="text-xs font-bold text-slate-400">➖</span>`;
+                if (moneyDiff > 0) {
+                    arrowHtml = `<span class="animate-arrow-up text-sm font-black text-emerald-600">▲</span>`;
+                } else if (moneyDiff < 0) {
+                    arrowHtml = `<span class="animate-arrow-down text-sm font-black text-rose-600">▼</span>`;
+                }
+                const bankruptBadge = p.isBankrupt ? `<span class="ml-1 text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">💀 ล้มละลาย</span>` : "";
+
+                return `
+                    <div class="bg-white rounded-2xl p-3.5 border border-rose-200 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <span class="text-sm font-black text-rose-700 w-8 text-center">#${actualRank}</span>
+                            <span class="text-2xl">${p.avatar}</span>
+                            <div class="truncate">
+                                <p class="font-extrabold text-sm text-slate-800 truncate">${p.name}${bankruptBadge}</p>
+                                <p class="text-[11px] text-slate-500 truncate">${p.lastChoiceTitle}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span id="bottom-money-${p.id}" class="font-black text-sm sm:text-base ${p.money < 0 ? 'text-rose-600' : 'text-amber-700'}">${formatMoney(prevMoney)}</span>
+                            ${arrowHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Animate money counting from previous balance to new balance
+            top5.forEach(p => {
+                const startVal = (p.prevMoney !== undefined) ? p.prevMoney : p.money;
+                animateMoneyRange(`top-money-${p.id}`, startVal, p.money, 900);
+            });
+            bottom3.forEach(p => {
+                const startVal = (p.prevMoney !== undefined) ? p.prevMoney : p.money;
+                animateMoneyRange(`bottom-money-${p.id}`, startVal, p.money, 900);
+            });
+
+            // Stage Choices Recap
+            document.getElementById('lb-choices-recap').innerHTML = stage.choices.slice(0, 4).map(c => {
+                const net = c.baseAmount + c.extraAmount;
+                return `
+                    <div class="bg-white p-3 rounded-xl border border-sky-100">
+                        <p class="font-extrabold text-slate-800 mb-1">${c.icon} ${c.title}</p>
+                        <p class="text-slate-600">พื้นฐาน: <span class="font-bold">${formatSignedMoney(c.baseAmount)}</span></p>
+                        <p class="text-rose-600 font-bold">เพิ่มเติม/หักมุม: ${formatSignedMoney(c.extraAmount)}</p>
+                        <p class="mt-1 pt-1 border-t border-slate-100 font-black ${net >= 0 ? 'text-emerald-600' : 'text-rose-600'}">สุทธิ: ${formatSignedMoney(net)}</p>
+                    </div>
+                `;
+            }).join('');
+
+            // Grand Finale Podium Ceremony on Stage 10!
+            const podiumBox = document.getElementById('final-podium-container');
+            if (isFinalStage) {
+                podiumBox.classList.remove('hidden');
+                startGrandPodiumCeremony(sortedPlayers);
+            } else {
+                podiumBox.classList.add('hidden');
+            }
+        }
+
+        function hostNextStage() {
+            playSound('click');
+            if (currentStageIndex + 1 < STAGES.length) {
+                startHostStage(currentStageIndex + 1);
+            }
+        }
+
+        // ==================== GRAND PODIUM CEREMONY (3 -> 2 -> 1) ====================
+        function animateMoneyRange(elementId, startAmount, targetAmount, duration = 900) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            if (startAmount === targetAmount) {
+                el.textContent = formatMoney(targetAmount);
+                return;
+            }
+            const startTime = performance.now();
+            function update(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                const currentVal = Math.round(startAmount + (targetAmount - startAmount) * ease);
+                el.textContent = formatMoney(currentVal);
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = formatMoney(targetAmount);
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        function animateMoneyCounter(elementId, targetAmount, duration = 1200) {
+            animateMoneyRange(elementId, 0, targetAmount, duration);
+        }
+
+        function startGrandPodiumCeremony(sortedPlayers) {
+            const top1 = sortedPlayers[0] || { name: "ยังไม่มีผู้เล่น", avatar: "👑", money: 0 };
+            const top2 = sortedPlayers[1] || { name: "-", avatar: "🥈", money: 0 };
+            const top3 = sortedPlayers[2] || { name: "-", avatar: "🥉", money: 0 };
+
+            document.getElementById('podium-1-avatar').textContent = top1.avatar;
+            document.getElementById('podium-1-name').textContent = top1.name;
+            document.getElementById('podium-1-money').textContent = "0 ฿";
+
+            document.getElementById('podium-2-avatar').textContent = top2.avatar;
+            document.getElementById('podium-2-name').textContent = top2.name;
+            document.getElementById('podium-2-money').textContent = "0 ฿";
+
+            document.getElementById('podium-3-avatar').textContent = top3.avatar;
+            document.getElementById('podium-3-name').textContent = top3.name;
+            document.getElementById('podium-3-money').textContent = "0 ฿";
+
+            const r1 = document.getElementById('podium-rank-1');
+            const r2 = document.getElementById('podium-rank-2');
+            const r3 = document.getElementById('podium-rank-3');
+            const aura1 = document.getElementById('podium-1-aura');
+            const cLeft = document.getElementById('stage-curtain-left');
+            const cRight = document.getElementById('stage-curtain-right');
+            const statusText = document.getElementById('podium-status-text');
+
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+            if (aura1) aura1.classList.add('hidden');
+
+            [r1, r2, r3].forEach(el => {
+                el.classList.add('opacity-0', 'translate-y-10');
+            });
+
+            cLeft.classList.remove('curtain-open-left');
+            cRight.classList.remove('curtain-open-right');
+            requestAnimationFrame(() => {
+                cLeft.classList.add('curtain-open-left');
+                cRight.classList.add('curtain-open-right');
+            });
+
+            playSound('drumroll');
+            statusText.textContent = "🥁 กำลังเปิดม่านเวที... ลุ้นอันดับที่ 3!";
+
+            // Reveal Rank 3
+            setTimeout(() => {
+                playSound('good');
+                r3.classList.remove('opacity-0', 'translate-y-10');
+                animateMoneyCounter('podium-3-money', top3.money, 900);
+                statusText.textContent = `🥉 ขอแสดงความยินดีกับอันดับที่ 3: ${top3.name}! ต่อด้วยอันดับที่ 2...`;
+            }, 1250);
+
+            // Reveal Rank 2
+            setTimeout(() => {
+                playSound('drumroll');
+            }, 2300);
+
+            setTimeout(() => {
+                playSound('good');
+                r2.classList.remove('opacity-0', 'translate-y-10');
+                animateMoneyCounter('podium-2-money', top2.money, 1000);
+                statusText.textContent = `🥈 รองชนะเลิศอันดับ 1: ${top2.name}! และวินาทีสำคัญ... แชมป์อันดับที่ 1 ได้แก่!!`;
+            }, 3300);
+
+            // Reveal Rank 1 Champion!
+            setTimeout(() => {
+                playSound('drumroll');
+            }, 4500);
+
+            setTimeout(() => {
+                playSound('fanfare');
+                r1.classList.remove('opacity-0', 'translate-y-10');
+                if (aura1) aura1.classList.remove('hidden');
+                animateMoneyCounter('podium-1-money', top1.money, 1300);
+                statusText.textContent = `👑 ขอเสียงปรบมือให้แชมป์อันดับที่ 1: ${top1.name} (${formatMoney(top1.money)})!! 🎉`;
+                launchPodiumConfetti();
+            }, 5600);
+        }
+
+        function replayPodiumCeremony() {
+            const sortedPlayers = Object.values(players).sort((a, b) => b.money - a.money);
+            startGrandPodiumCeremony(sortedPlayers);
+        }
+
+        function launchPodiumConfetti() {
+            const canvas = document.getElementById('podium-confetti-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.offsetWidth || 800;
+            const h = canvas.offsetHeight || 450;
+            canvas.width = w;
+            canvas.height = h;
+
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+            const colors = ['#fbbf24', '#f59e0b', '#34d399', '#38bdf8', '#f43f5e', '#ffffff'];
+            const pieces = Array.from({ length: 65 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h - h,
+                w: 8 + Math.random() * 6,
+                h: 5 + Math.random() * 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: -1.5 + Math.random() * 3,
+                vy: 2.5 + Math.random() * 3.5,
+                angle: Math.random() * Math.PI * 2,
+                vAngle: -0.08 + Math.random() * 0.16
+            }));
+
+            let frames = 0;
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                for (let i = 0; i < pieces.length; i++) {
+                    const p = pieces[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.angle += p.vAngle;
+                    if (p.y > h) {
+                        p.y = -10;
+                        p.x = Math.random() * w;
+                    }
+                    const cos = Math.cos(p.angle);
+                    const sin = Math.sin(p.angle);
+                    ctx.setTransform(cos, sin, -sin, cos, p.x, p.y);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+                }
+                ctx.setTransform(1, 0, 0, 1, 0, 0);
+                frames++;
+                if (frames < 280) {
+                    confettiAnimId = requestAnimationFrame(draw);
+                } else {
+                    ctx.clearRect(0, 0, w, h);
+                }
+            }
+            confettiAnimId = requestAnimationFrame(draw);
+        }
+
+        // ==================== SHARED STAGE RENDERER (HOST & PLAYER) ====================
+        function renderStageContent(stage, isHostPreview) {
+            document.getElementById('stage-badge').textContent = `ด่านที่ ${stage.id} / ${STAGES.length}`;
+            document.getElementById('stage-title').textContent = stage.title;
+            document.getElementById('stage-desc').textContent = stage.desc;
+
+            const hostCounter = document.getElementById('host-answer-counter');
+            const hostControls = document.getElementById('host-stage-controls');
+            const playerLocked = document.getElementById('player-locked-banner');
+            const lottoBox = document.getElementById('host-lottery-roll-box');
+
+            playerLocked.classList.add('hidden');
+            if (!stage.isLotteryReveal) {
+                lottoBox.classList.add('hidden');
+            }
+
+            if (isHostPreview) {
+                hostCounter.classList.remove('hidden');
+                hostControls.classList.remove('hidden');
+            } else {
+                hostCounter.classList.add('hidden');
+                hostControls.classList.add('hidden');
+            }
+
+            const grid = document.getElementById('stage-choices-grid');
+            grid.classList.remove('opacity-50', 'pointer-events-none');
+            if (stage.isLotteryPick) {
+                grid.className = "grid grid-cols-2 sm:grid-cols-5 gap-3";
+            } else if (stage.isLotteryReveal) {
+                grid.className = "grid grid-cols-1 max-w-md mx-auto gap-4";
+            } else {
+                grid.className = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4";
+            }
+
+            grid.innerHTML = stage.choices.map((c, idx) => {
+                const clickAttr = isHostPreview ? "" : `onclick="playerSelectChoice(${idx})"`;
+                const interactiveClass = isHostPreview
+                    ? "opacity-95 cursor-default"
+                    : "choice-card cursor-pointer hover:border-sky-400 active:scale-95";
+
+                let priceBadgeHtml = "";
+                if (stage.hideChoicePrice) {
+                    priceBadgeHtml = `<span class="inline-block bg-pink-100 text-pink-700 text-xs font-extrabold px-3 py-1 rounded-full mt-2">💖 เลือกด้วยใจ</span>`;
+                } else if (stage.isLotteryReveal) {
+                    priceBadgeHtml = `<span class="inline-block bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1 rounded-full mt-2">🎰 ลุ้น 1,500,000 ฿</span>`;
+                } else {
+                    const priceText = c.baseAmount === 0 ? "0 ฿ (ไม่เสียเงิน)" : formatMoney(Math.abs(c.baseAmount));
+                    priceBadgeHtml = `<span class="inline-block bg-sky-100 text-sky-800 text-xs font-extrabold px-3 py-1 rounded-full mt-2">🏷️ ${priceText}</span>`;
+                }
+
+                return `
+                    <div ${clickAttr} class="bg-white/95 backdrop-blur rounded-3xl p-5 shadow-lg border-2 border-slate-200 flex flex-col justify-between text-center ${interactiveClass}">
+                        <div>
+                            <div class="text-4xl mb-2">${c.icon}</div>
+                            <h3 class="font-extrabold text-base sm:text-lg text-slate-800 leading-snug">${c.title}</h3>
+                            <p class="text-xs text-slate-500 mt-1">${c.hint}</p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-slate-100">
+                            ${priceBadgeHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== PLAYER JOIN, NETWORKING & GAMEPLAY ====================
+        function renderAvatarPicker() {
+            const grid = document.getElementById('avatar-picker-grid');
+            if (!grid) return;
+            grid.innerHTML = AVATARS.map(av => `
+                <button type="button" onclick="selectAvatar('${av}')"
+                    class="avatar-btn text-2xl p-2 rounded-xl border-2 transition cursor-pointer ${av === myAvatar ? 'bg-sky-100 border-sky-500 scale-110' : 'bg-slate-50 border-slate-200 hover:bg-sky-50'}">
+                    ${av}
+                </button>
+            `).join('');
+        }
+
+        function selectAvatar(av) {
+            playSound('click');
+            myAvatar = av;
+            renderAvatarPicker();
+        }
+
+        function initPlayerJoinScreen(isSwitchBack, presetPin = "") {
+            isHost = false;
+            clearInterval(stageTimerInterval);
+            stopBgm();
+
+            document.getElementById('role-badge').textContent = "📱 โหมดผู้เล่น (PLAYER มือถือ)";
+            document.getElementById('header-pin-pill').classList.add('hidden');
+            document.getElementById('header-player-money-pill').classList.add('hidden');
+
+            showScreen('player-join-screen');
+
+            const pinInput = document.getElementById('player-pin-input');
+            const qrBadge = document.getElementById('player-qr-badge');
+            const pinGroup = document.getElementById('player-pin-group');
+
+            if (presetPin && presetPin.length === 6) {
+                roomPin = presetPin;
+                pinInput.value = presetPin;
+                document.getElementById('player-scanned-pin').textContent = presetPin;
+                qrBadge.classList.remove('hidden');
+                pinGroup.classList.add('hidden');
+            } else {
+                qrBadge.classList.add('hidden');
+                pinGroup.classList.remove('hidden');
+            }
+        }
+
+        function submitPlayerJoin() {
+            initAudio();
+            const pinVal = (document.getElementById('player-pin-input').value || roomPin).trim();
+            const nameVal = document.getElementById('player-name-input').value.trim();
+            const errEl = document.getElementById('player-join-error');
+
+            if (!pinVal || pinVal.length < 4) {
+                errEl.textContent = "⚠️ กรุณากรอกรหัสห้อง 6 หลักที่แสดงบนหน้าจอใหญ่!";
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!nameVal) {
+                errEl.textContent = "⚠️ กรุณาตั้งชื่อเล่นของคุณก่อนเข้าห้อง!";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            roomPin = pinVal;
+            myName = nameVal;
+            myMoney = STARTING_CAPITAL;
+            isBankrupt = false;
+
+            playSound('good');
+
+            document.getElementById('header-pin-pill').classList.remove('hidden');
+            document.getElementById('header-pin-text').textContent = roomPin;
+            document.getElementById('header-player-money-pill').classList.remove('hidden');
+            document.getElementById('header-player-money').textContent = formatMoney(myMoney);
+
+            document.getElementById('waiting-player-avatar').textContent = myAvatar;
+            document.getElementById('waiting-player-name').textContent = myName;
+            showScreen('player-waiting-screen');
+
+            connectPlayerToHost();
+        }
+
+        function connectPlayerToHost() {
+            const joinPayload = {
+                type: 'JOIN_ROOM',
+                playerId: myPlayerId,
+                name: myName,
+                avatar: myAvatar
+            };
+
+            try {
+                if (broadcastChannel) broadcastChannel.close();
+                broadcastChannel = new BroadcastChannel('lifepath_room_' + roomPin);
+                broadcastChannel.onmessage = (event) => {
+                    handleHostBroadcastMessage(event.data);
+                };
+                broadcastChannel.postMessage(joinPayload);
+            } catch (e) {}
+
+            try {
+                if (peer) peer.destroy();
+                peer = new Peer();
+                peer.on('open', () => {
+                    const hostPeerId = "ku-lifepath-host-" + roomPin;
+                    hostConn = peer.connect(hostPeerId);
+                    hostConn.on('open', () => {
+                        hostConn.send(joinPayload);
+                    });
+                    hostConn.on('data', (data) => {
+                        handleHostBroadcastMessage(data);
+                    });
+                });
+            } catch (e) {}
+        }
+
+        function sendToHost(payload) {
+            try {
+                if (broadcastChannel) broadcastChannel.postMessage(payload);
+            } catch (e) {}
+            try {
+                if (hostConn && hostConn.open) hostConn.send(payload);
+            } catch (e) {}
+        }
+
+        function handleHostBroadcastMessage(data) {
+            if (!data || !data.type) return;
+
+            if (data.type === 'SHOW_INTRO') {
+                myMoney = data.startingMoney || STARTING_CAPITAL;
+                isBankrupt = false;
+                document.getElementById('header-player-money').textContent = formatMoney(myMoney);
+                showScreen('intro-accountant-screen');
+                document.getElementById('host-intro-controls').classList.add('hidden');
+                document.getElementById('player-intro-wait-text').classList.remove('hidden');
+                playSound('fanfare');
+            } else if (data.type === 'STAGE_START') {
+                if (isBankrupt) {
+                    showScreen('player-bankrupt-screen');
+                    return;
+                }
+                currentStageIndex = data.stageIndex;
+                hasAnsweredCurrent = false;
+                timeLeft = 30;
+                clearInterval(stageTimerInterval);
+
+                const stage = STAGES[currentStageIndex];
+                showScreen('live-stage-screen');
+                renderStageContent(stage, false);
+                updateTimerUI();
+
+                stageTimerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimerUI();
+                    if (timeLeft <= 0) clearInterval(stageTimerInterval);
+                }, 1000);
+            } else if (data.type === 'STAGE_RESULTS') {
+                clearInterval(stageTimerInterval);
+                const record = data.records && data.records[myPlayerId];
+                if (!record) return;
+
+                myMoney = record.money;
+                document.getElementById('header-player-money').textContent = formatMoney(myMoney);
+
+                if (record.isBankrupt || myMoney < 0) {
+                    isBankrupt = true;
+                    showPlayerBankruptScreen(record);
+                } else {
+                    showPlayerRevealScreen(record);
+                }
+            }
+        }
+
+        function playerSelectChoice(choiceIdx) {
+            if (hasAnsweredCurrent || isBankrupt) return;
+            hasAnsweredCurrent = true;
+            playSound('click');
+
+            const stage = STAGES[currentStageIndex];
+            const choice = stage.choices[choiceIdx];
+
+            sendToHost({
+                type: 'SUBMIT_ANSWER',
+                playerId: myPlayerId,
+                stageIndex: currentStageIndex,
+                choiceIndex: choiceIdx
+            });
+
+            document.getElementById('stage-choices-grid').classList.add('opacity-50', 'pointer-events-none');
+            const banner = document.getElementById('player-locked-banner');
+            banner.classList.remove('hidden');
+            document.getElementById('player-locked-choice-text').textContent =
+                `คุณเลือก "${choice.title}" เรียบร้อยแล้ว! รอเพื่อนๆ และหมดเวลาเพื่อดูเฉลยพร้อมกัน...`;
+        }
+
+        function showPlayerRevealScreen(record) {
+            showScreen('player-reveal-screen');
+            const card = document.getElementById('player-reveal-card');
+            const isPositive = record.lastDelta >= 0;
+
+            playSound(record.lastIsGood ? 'good' : 'bad');
+
+            card.className = `bg-white rounded-3xl p-7 shadow-2xl border-4 text-center ${record.lastIsGood ? 'border-emerald-400' : 'border-rose-400'}`;
+            document.getElementById('player-reveal-emoji').textContent = record.lastIsGood ? "🎉" : "😱";
+            const tagEl = document.getElementById('player-reveal-tag');
+            tagEl.textContent = record.lastIsGood ? "✅ ตัดสินใจเยี่ยม!" : "⚠️ โดนหักมุมเข้าให้แล้ว!";
+            tagEl.className = `inline-block text-xs font-extrabold px-3 py-1 rounded-full mb-2 ${record.lastIsGood ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`;
+
+            document.getElementById('player-reveal-title').textContent = record.lastChoiceTitle;
+            document.getElementById('player-reveal-story').textContent = record.lastStory;
+            document.getElementById('player-reveal-base').textContent = formatSignedMoney(record.lastBase);
+            document.getElementById('player-reveal-extra').textContent = formatSignedMoney(record.lastExtra);
+
+            const deltaEl = document.getElementById('player-reveal-delta');
+            deltaEl.textContent = formatSignedMoney(record.lastDelta);
+            deltaEl.className = `text-2xl font-black ${isPositive ? 'text-emerald-600' : 'text-rose-600'}`;
+
+            document.getElementById('player-reveal-total').textContent = formatMoney(record.money);
+        }
+
+        function showPlayerBankruptScreen(record) {
+            playSound('bad');
+            showScreen('player-bankrupt-screen');
+            const jokes = [
+                "เดบิตไม่สมดุล เครดิตก็ช่วยไม่ได้! เจ้าหนี้มายึดโต๊ะทำงานไปแล้ว พักจิบน้ำใบบัวบกแล้วนั่งเชียร์เพื่อนเล่นต่อนะ!",
+                "งบดุลพังทลาย บัญชีตัวแดงเดือดยิ่งกว่าหม่าล่า! ขอเชิญพักผ่อนที่โซนผู้ชม VIP ข้างสนามเลยจร้า!",
+                "เงินหมดเกลี้ยงยิ่งกว่ากระเป๋าตังค์วันสิ้นเดือน! นั่งลุ้นเพื่อนๆ ปิดงบด่านที่เหลือบนหน้าจอใหญ่ได้เลย!"
+            ];
+            document.getElementById('bankrupt-joke-text').textContent = `"${jokes[Math.floor(Math.random() * jokes.length)]}"`;
+            document.getElementById('bankrupt-money-display').textContent = formatMoney(record.money);
+            document.getElementById('bankrupt-cause-text').textContent = `ฟางเส้นสุดท้าย: ${record.lastChoiceTitle} (${formatSignedMoney(record.lastDelta)})`;
+        }
+    </script>
+</body>
+</html>
